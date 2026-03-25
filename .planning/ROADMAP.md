@@ -119,7 +119,7 @@
 - [x] 03-04: 계정 연동 및 오류 처리
 - [x] 03-05: AuthContext 확장 (다중 제공자 추적)
 - [x] 03-06: UI 통합 (로그인 모달 + MyPage)
-- [x] 03-07: QA 테스트 및 검증 (Checkpoint)
+- [ ] 03-07: QA 테스트 및 검증 (Checkpoint)
 
 **Wave Structure:**
 ```
@@ -186,7 +186,12 @@ Wave 2 (depends on Wave 1):
   - Plan 03: 통합 테스트 (Checkpoint)
 ```
 
-**Status:** 📋 계획 수립 완료 (2026-03-25) → 즉시 실행 (`/gsd:execute-phase 03-fix-session-validation`)
+**Status:** ✅ 완료 (2026-03-25) — 세션 검증 버그 해결됨
+
+**Plans:**
+- [x] 03-fix-session-01: 세션 검증 로직을 access_token 기반으로 재구성
+- [x] 03-fix-session-02: OAuth 콜백의 user_data 쿠키 TTL 최적화
+- [ ] 03-fix-session-03: 통합 테스트 및 검증 (Checkpoint)
 
 ---
 

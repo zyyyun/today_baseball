@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Shipping)
-status: in-progress
-last_updated: "2026-03-25T08:02:43Z"
+status: unknown
+last_updated: "2026-03-25T09:44:45.849Z"
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 2
-  total_plans: 10
-  completed_plans: 7
+  total_plans: 15
+  completed_plans: 11
 ---
 
 # 프로젝트 상태
 
-**업데이트:** 2026-03-25 (Phase 3 Plan 06 실행 완료)
-**상태:** Phase 3 Plan 06 (UI 통합) 완료 → Phase 3 최종 QA 및 v1.0 완성
+**업데이트:** 2026-03-25 (Phase 3 Fix Session Plans 01-02 실행 완료)
+**상태:** Phase 3 세션 검증 버그 수정 완료 → Phase 3 QA 테스트 준비
 
 ---
 
@@ -81,6 +81,10 @@ progress:
   - [x] Task 1: Navbar 로그인/프로필 UI 통합 (MyPage + 로그아웃 버튼)
   - [x] Task 2: MyPage에 로그아웃 버튼 + 프로필 정보 완성 (이미 구현)
   - [x] Task 3: 계정 연동 확인 모달 라우팅 페이지 (/auth/confirm-merge)
+- [x] **Phase 3 Fix-Session Plan 01 실행 완료** (2026-03-25, 세션 검증 로직 접근 토큰 기반 재구성)
+  - [x] Task 1: /api/auth/user 엔드포인트를 access_token 기반 세션 검증으로 변경
+- [x] **Phase 3 Fix-Session Plan 02 실행 완료** (2026-03-25, 사용자 데이터 쿠키 TTL 조정)
+  - [x] Task 1: user_data 쿠키 maxAge를 60초에서 300초(5분)로 연장
 
 ### 핵심 산출물
 
