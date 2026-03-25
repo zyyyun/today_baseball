@@ -13,8 +13,8 @@ progress:
 
 # 프로젝트 상태
 
-**업데이트:** 2026-03-25 (Phase 3 Plan 03 실행 완료)
-**상태:** Phase 3 Plan 03 (다중 OAuth 콜백 라우트 & 프로필 정규화) 완료 → Phase 3 Plan 04 준비
+**업데이트:** 2026-03-25 (Phase 3 Plan 01 실행 완료)
+**상태:** Phase 3 Plan 01 (OAuth 설정 및 사용자 타입 확장) 완료 → Phase 3 Plan 02 준비
 
 ---
 
