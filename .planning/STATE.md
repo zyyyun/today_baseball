@@ -1,20 +1,20 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: 사용자 인증 및 개인화
-status: executing
-last_updated: "2026-03-25"
+milestone_name: Shipping
+status: in-progress
+last_updated: "2026-03-25T07:17:00Z"
 progress:
   total_phases: 3
-  completed_phases: 0
-  total_plans: 1
-  completed_plans: 1
+  completed_phases: 1
+  total_plans: 3
+  completed_plans: 2
 ---
 
 # 프로젝트 상태
 
-**업데이트:** 2026-03-25 (Phase 1 Google OAuth 완료)
-**상태:** Phase 1 실행 완료 → Phase 2 계획 준비 중
+**업데이트:** 2026-03-25 (Phase 2 Plan 01 실행 완료)
+**상태:** Phase 2 Plan 01 (컨텍스트 + 상태 관리) 완료 → Phase 2 Plan 02 (UI 컴포넌트) 준비 중
 
 ---
 
@@ -47,8 +47,17 @@ progress:
   - [x] Task 6: Navbar login/profile UI integration
   - [x] Task 7: Environment variables documentation
   - [x] Task 8: Integration testing & type safety
-- [ ] Phase 2 계획 수립
-- [ ] Phase 2 실행
+- [x] Phase 2 Plan 01 계획 수립 (2026-03-25)
+- [x] **Phase 2 Plan 01 실행 완료** (2026-03-25)
+  - [x] Task 1: 타입 정의 (Favorite, UserProfile)
+  - [x] Task 2: FavoritesContext + localStorage 동기화
+  - [x] Task 3: ProfileContext + nickname/bio 관리
+  - [x] Task 4: react-hot-toast 설치 + Toaster 통합
+  - [x] Task 5: 레이아웃 Provider 통합 (AuthProvider → FavoritesProvider → ProfileProvider)
+  - [x] Task 6: FavoriteButton 컴포넌트 (토스트 + Undo)
+  - [x] Task 7: Highlights 페이지 수정 (FavoritesProvider 래핑 + 버튼 통합)
+- [ ] Phase 2 Plan 02 계획 수립
+- [ ] Phase 2 Plan 02 실행
 - [ ] Phase 3 계획 수립
 - [ ] Phase 3 실행
 
@@ -66,6 +75,11 @@ progress:
 | `.planning/phases/01-google-oauth-5-7/01-RESEARCH.md` | ✓ 완료 | OAuth 2.0, httpOnly, 토큰 갱신 연구 |
 | `.planning/phases/01-google-oauth-5-7/01-SUMMARY.md` | ✓ 완료 | 구현 결과 요약 |
 | `.planning/phases/01-google-oauth-5-7/01-TESTING.md` | ✓ 완료 | 통합 테스트 체크리스트 |
+| **Phase 2 Plan 01 계획 & 실행** | **✓ 완료** | **Context, localStorage, toast** |
+| `.planning/phases/02-4-5/02-PLAN.md` | ✓ 완료 | 7개 Task 상세 계획 |
+| `.planning/phases/02-4-5/02-CONTEXT.md` | ✓ 완료 | Phase 2-1 결정 사항 |
+| `.planning/phases/02-4-5/02-RESEARCH.md` | ✓ 완료 | Context 패턴, localStorage 연구 |
+| `.planning/phases/02-4-5/02-SUMMARY.md` | ✓ 완료 | 구현 결과 요약 |
 
 ---
 
@@ -96,9 +110,11 @@ progress:
 ## 알려진 이슈 / 기술 부채
 
 ### Critical
+
 - YouTube API 키 하드코딩 (보안) → Phase 1에서 환경 변수로 이전
 
 ### High
+
 - KBO API 클라이언트에서 호출 (CORS 위험) → Phase 2에서 프록시 구축 검토
 - 테스트 커버리지 0% → Phase 1.1에서 추가
 - Next.js 15 canary (불안정) → v1.1에서 stable 마이그레이션
@@ -107,28 +123,30 @@ progress:
 
 ## 차단 사항
 
-없음. Phase 1 계획 수립 준비 완료.
+없음. Phase 2 Plan 02 (UI 컴포넌트) 계획 수립 준비 완료.
 
 ---
 
 ## 다음 단계
 
-**Phase 1 완료 상태:**
-- ✅ Google OAuth 구현 완료
-- ✅ httpOnly 쿠키 기반 세션 관리
-- ✅ 토큰 자동 갱신
-- ✅ Navbar 로그인/프로필 UI 통합
-- ✅ Build 성공 (TypeScript 타입 안전)
-- ⏳ Manual 테스트 대기 (사용자 수용 검사)
+**Phase 2 Plan 01 완료 상태:**
 
-**즉시 실행 (Phase 2 준비):**
-1. Phase 1 Manual 테스트 (Google OAuth 로그인)
-2. `/gsd:plan-phase 2` 명령으로 Phase 2 계획 수립
-3. Phase 2 예상 내용:
-   - Supabase 데이터베이스 연동
-   - 사용자 프로필 저장소
-   - Email/비밀번호 인증
-   - 토큰 회전 및 보안 강화
+- ✅ FavoritesContext 구현 (localStorage 동기화)
+- ✅ ProfileContext 구현 (nickname/bio 관리)
+- ✅ react-hot-toast 설치 + Toaster 통합
+- ✅ FavoriteButton 컴포넌트 (토스트 + Undo)
+- ✅ Highlights 페이지 통합
+- ✅ Build 성공 (TypeScript 타입 안전)
+- ✅ 7개 원자적 커밋 완료
+
+**즉시 실행 (Phase 2 Plan 02 준비):**
+
+1. Phase 2 Plan 02 계획: MyPage, FavoriteCard, ProfileEditModal 컴포넌트
+2. UI 컴포넌트 구현:
+   - MyPage: 프로필 표시 + 즐겨찾기 그리드
+   - FavoriteCard: 개별 즐겨찾기 영상 표시
+   - ProfileEditModal: nickname/bio 편집 폼
+   - 마이페이지 레이아웃: 프로필 + 즐겨찾기 섹션
 
 ---
 
