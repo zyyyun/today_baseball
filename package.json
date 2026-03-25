@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",
+    "axios": "^1.13.6",
     "lucide-react": "^0.514.0",
     "next": "^15.4.0-canary.83",
     "react": "^19.0.0",
