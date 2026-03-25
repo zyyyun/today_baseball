@@ -1,7 +1,20 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: — Authentication & Personalization
+status: executing
+last_updated: "2026-03-25T01:19:25.477Z"
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 4
+  completed_plans: 2
+---
+
 # Project State
 
 **Updated:** 2025-03-25 (after /gsd:new-project initialization)
-**Status:** Ready for phase planning
+**Status:** Executing Phase 1
 
 ---
 
@@ -10,7 +23,7 @@
 See: `.planning/PROJECT.md` (updated 2025-03-25)
 
 **Core value:** Provide user-centric authenticated experience for KBO fan engagement
-**Current focus:** Phase 1 — Authentication Foundation (Google OAuth)
+**Current focus:** Phase 1 — Authentication Foundation (Google + Auth Context)
 **Milestone:** v1.0 — Authentication & Personalization (10-14 days)
 
 ---
@@ -18,6 +31,7 @@ See: `.planning/PROJECT.md` (updated 2025-03-25)
 ## Completion Status
 
 ### Planning Phase
+
 - [x] Codebase mapped (`.planning/codebase/`)
 - [x] PROJECT.md written
 - [x] Workflow config set (YOLO mode, coarse, parallel, research enabled)
@@ -56,15 +70,21 @@ See: `.planning/PROJECT.md` (updated 2025-03-25)
 | No email/password auth | ✓ Locked | OAuth only, reduces password-related risks |
 
 ---
+- [Phase 01-authentication-foundation-google-auth]: Web Crypto API used for generateState() — browser-compatible, works in both browser and Node.js v16+
+- [Phase 01-authentication-foundation-google-auth]: State validated against httpOnly cookie - server-side CSRF protection before token exchange
+- [Phase 01-authentication-foundation-google-auth]: User data base64-encoded in redirect URL - frontend decodes with parseUserFromUrl()
+- [Phase 01-authentication-foundation-google-auth]: .gitignore negation !.env.local.example allows example file committed while .env.local stays protected
 
 ## Known Issues / Technical Debt
 
 ### From Codebase Map (`.planning/codebase/CONCERNS.md`)
 
 **Critical:**
+
 - YouTube API key hardcoded in source (security issue) — will address in Phase 1 (.env migration)
 
 **High:**
+
 - KBO data API called from client (CORS risk) — document in Phase 1, design API proxy for Phase 2
 - No test coverage (0%) — defer to Phase 1.1 with auth tests
 - Next.js 15 canary (unstable) — note risk, plan stable upgrade path for v1.1
@@ -84,11 +104,13 @@ None. Ready to proceed to Phase 1 planning.
 ## Next Steps
 
 **Immediate:**
+
 ```
 /gsd:plan-phase 1
 ```
 
 This will create Phase 1 plan with detailed tasks for:
+
 - AuthContext + useAuth hook
 - Google OAuth callback route
 - OAuthButton + LoginModal components
@@ -97,6 +119,7 @@ This will create Phase 1 plan with detailed tasks for:
 - Security validation (state parameter, CSRF)
 
 **After Phase 1 planning:**
+
 - Execute Phase 1
 - Manual testing (Google OAuth flow)
 - Phase 2 planning (Kakao)
@@ -106,6 +129,7 @@ This will create Phase 1 plan with detailed tasks for:
 ## Configuration
 
 From `.planning/config.json`:
+
 - **Mode:** YOLO (auto-approve all steps)
 - **Granularity:** Coarse (3-5 phases)
 - **Parallelization:** Yes (independent plans run together)
@@ -120,6 +144,7 @@ From `.planning/config.json`:
 ## Roadmap Reference
 
 See `.planning/ROADMAP.md` for full phase breakdown:
+
 - **Phase 1:** Google OAuth (5-7 days)
 - **Phase 2:** Kakao + Favorites (3-4 days)
 - **Phase 3:** Naver + Completion (2-3 days)
