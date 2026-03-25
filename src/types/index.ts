@@ -77,9 +77,20 @@ export interface HistoricalRanking {
 
 // 인증 관련 타입들
 export interface User {
-  id: string
-  name?: string | null
-  email?: string | null
-  image?: string | null
-  favoriteTeam?: string
+  id: string;                        // OAuth provider user ID
+  email: string | null;              // May be null if provider doesn't return
+  name: string | null;               // Display name
+  image: string | null;              // Avatar URL (user.picture from OAuth)
+  provider: 'google' | 'kakao' | 'naver';
+  accessToken: string;               // Token for API calls
+  tokenExpiry?: number;              // Unix timestamp in milliseconds
+}
+
+export interface AuthContextType {
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  login: (user: User) => void;
+  logout: () => void;
+  checkTokenExpiry: () => boolean;   // Returns true if token expired
 }
