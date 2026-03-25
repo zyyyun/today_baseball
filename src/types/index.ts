@@ -81,8 +81,14 @@ export interface User {
   email: string | null;              // May be null if provider doesn't return
   name: string | null;               // Display name
   picture: string | null;            // Avatar URL (user.picture from OAuth)
-  provider: 'google' | 'kakao' | 'naver';
-  tokenExpiry?: number;              // Unix timestamp in milliseconds
+  provider: 'google' | 'kakao' | 'naver';  // Primary provider (first login provider)
+  activeProvider: 'google' | 'kakao' | 'naver';  // Currently active provider for logout/refresh
+  linkedProviders?: {                // Connected OAuth providers (account linking)
+    google?: { id: string; tokenExpiry?: number };
+    kakao?: { id: string; tokenExpiry?: number };
+    naver?: { id: string; tokenExpiry?: number };
+  };
+  tokenExpiry?: number;              // Unix timestamp in milliseconds (for activeProvider)
 }
 
 export interface AuthContextType {
@@ -92,6 +98,8 @@ export interface AuthContextType {
   login: (user: User) => void;
   logout: () => void;
   checkTokenExpiry: () => boolean;   // Returns true if token expired
+  linkProvider?: (provider: 'google' | 'kakao' | 'naver', id: string, tokenExpiry?: number) => void;  // Link additional provider
+  unlinkProvider?: (provider: 'google' | 'kakao' | 'naver') => void;  // Unlink provider
 }
 
 // Phase 2: 즐겨찾기 및 프로필
