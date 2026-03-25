@@ -3,18 +3,18 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Shipping)
 status: in-progress
-last_updated: "2026-03-25T07:54:15.000Z"
+last_updated: "2026-03-25T17:30:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 10
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # 프로젝트 상태
 
-**업데이트:** 2026-03-25 (Phase 3 Plan 02 실행 완료)
-**상태:** Phase 3 Plan 02 (다중 OAuth 제공자 로그인 모달 UI) 완료 → Phase 3 Plan 03 준비
+**업데이트:** 2026-03-25 (Phase 3 Plan 03 실행 완료)
+**상태:** Phase 3 Plan 03 (다중 OAuth 콜백 라우트 & 프로필 정규화) 완료 → Phase 3 Plan 04 준비
 
 ---
 
@@ -67,7 +67,10 @@ progress:
 - [x] **Phase 3 Plan 02 실행 완료** (2026-03-25, 다중 OAuth 제공자 로그인 모달 UI)
   - [x] Task 1: OAuthProviderSelector 컴포넌트 생성 (3개 버튼)
   - [x] Task 2: LoginModal 리팩토링 (OAuthProviderSelector 통합)
-- [ ] Phase 3 Plan 03 실행
+- [x] **Phase 3 Plan 03 실행 완료** (2026-03-25, 다중 OAuth 콜백 라우트 & 프로필 정규화)
+  - [x] Task 1: 제공자별 프로필 정규화 함수 (auth-utils.ts)
+  - [x] Task 2: 콜백 라우트 확장 (Kakao/Naver 토큰 교환)
+- [ ] Phase 3 Plan 04 실행
 
 ### 핵심 산출물
 
