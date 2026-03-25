@@ -80,9 +80,8 @@ export interface User {
   id: string;                        // OAuth provider user ID
   email: string | null;              // May be null if provider doesn't return
   name: string | null;               // Display name
-  image: string | null;              // Avatar URL (user.picture from OAuth)
+  picture: string | null;            // Avatar URL (user.picture from OAuth)
   provider: 'google' | 'kakao' | 'naver';
-  accessToken: string;               // Token for API calls
   tokenExpiry?: number;              // Unix timestamp in milliseconds
 }
 

@@ -11,8 +11,19 @@ export interface OAuthConfig {
 }
 
 export function getOAuthConfig(provider: string): OAuthConfig {
-  const clientId = process.env[`${provider.toUpperCase()}_CLIENT_ID`];
-  const clientSecret = process.env[`${provider.toUpperCase()}_CLIENT_SECRET`];
+  // For server-side code, use NEXT_PUBLIC_GOOGLE_CLIENT_ID if available
+  // Otherwise fall back to provider-specific env var
+  let clientId: string | undefined;
+  let clientSecret: string | undefined;
+
+  if (provider.toLowerCase() === 'google') {
+    clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
+    clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+  } else {
+    clientId = process.env[`NEXT_PUBLIC_${provider.toUpperCase()}_CLIENT_ID`];
+    clientSecret = process.env[`${provider.toUpperCase()}_CLIENT_SECRET`];
+  }
+
   const redirectUri = process.env.NEXTAUTH_URL
     ? `${process.env.NEXTAUTH_URL}/api/auth/${provider}/callback`
     : `http://localhost:3000/api/auth/${provider}/callback`;

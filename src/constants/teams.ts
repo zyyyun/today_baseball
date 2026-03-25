@@ -104,7 +104,7 @@ export const mapProjectCodeToKboTeamCode = (projectCode: string): string => {
 // KBO 팀 이름으로 팀 찾기
 export const getTeamByName = (name: string): Team | undefined => {
   // 정확한 이름 매칭
-  let team = TEAMS.find((t) => t.name === name)
+  const team = TEAMS.find((t) => t.name === name)
   if (team) return team
 
   // 부분 매칭 (예: "한화" → "한화 이글스")

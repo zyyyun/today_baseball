@@ -28,6 +28,7 @@ export const getCurrentSeasonRankings = async (): Promise<TeamRanking[]> => {
     const data = await response.json()
 
     // API 응답 데이터를 우리 형식으로 변환
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data.map((team: any, index: number) => {
       const teamInfo = TEAMS.find((t) => t.name.includes(team.teamName)) || TEAMS[0]
 
@@ -173,6 +174,7 @@ export const getTopBatters = async (): Promise<PlayerStats[]> => {
 
     const data = await response.json()
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data.slice(0, 10).map((player: any) => {
       const teamInfo = TEAMS.find((t) => t.name.includes(player.teamName)) || TEAMS[0]
 
@@ -268,6 +270,7 @@ export const getTopPitchers = async (): Promise<PlayerStats[]> => {
 
     const data = await response.json()
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data.slice(0, 10).map((player: any) => {
       const teamInfo = TEAMS.find((t) => t.name.includes(player.teamName)) || TEAMS[0]
 
@@ -364,6 +367,7 @@ export const getHistoricalRankings = async (): Promise<HistoricalRanking[]> => {
 
         if (response.ok) {
           const data = await response.json()
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const rankings = data.map((team: any, index: number) => {
             const teamInfo = TEAMS.find((t) => t.name.includes(team.teamName)) || TEAMS[0]
 

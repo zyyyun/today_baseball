@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useState, useEffect, type ReactNode } from 'react';
+import React, { createContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import type { User, AuthContextType } from '@/types';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -12,9 +12,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const stored = localStorage.getItem('auth_user');
+      console.log('[AUTH] useEffect mounted - localStorage auth_user:', stored);
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
+          console.log('[AUTH] Parsed user:', parsed);
           setUser(parsed);
         } catch {
           // Corrupted data: remove it
@@ -30,24 +32,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = (newUser: User) => {
+  const login = useCallback((newUser: User) => {
     setUser(newUser);
+    setIsLoading(false);
     try {
       localStorage.setItem('auth_user', JSON.stringify(newUser));
     } catch (error) {
       console.warn('auth-context: failed to persist user to localStorage', error);
     }
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setUser(null);
+    setIsLoading(false);
     try {
       localStorage.removeItem('auth_user');
       localStorage.removeItem('auth_loading');
     } catch (error) {
       console.warn('auth-context: failed to clear auth storage on logout', error);
     }
-  };
+  }, []);
 
   const checkTokenExpiry = (): boolean => {
     if (!user) return false;

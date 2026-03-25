@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { parseUserFromUrl } from '@/lib/auth-utils';
@@ -10,12 +10,11 @@ import { useTeam } from '@/contexts/team-context';
 import { Heart, Calendar, Settings, Trophy, TrendingUp } from 'lucide-react';
 import Image from 'next/image';
 
-export default function MyPage() {
-  const { user, isAuthenticated, isLoading, login } = useAuth();
-  const { selectedTeam, favoriteTeams } = useTeam();
+// OAuth handler component wrapped in Suspense
+function OAuthHandler() {
+  const { user, login } = useAuth();
   const searchParams = useSearchParams();
 
-  // Handle OAuth redirect: read user from URL param set by callback route
   useEffect(() => {
     const encodedUser = searchParams.get('user');
     if (encodedUser && !user) {
@@ -29,6 +28,13 @@ export default function MyPage() {
       }
     }
   }, [searchParams, user, login]);
+
+  return null;
+}
+
+export default function MyPage() {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const { selectedTeam, favoriteTeams } = useTeam();
 
   const stats = [
     { label: '응원한 경기', value: '24', icon: Calendar },
@@ -57,6 +63,10 @@ export default function MyPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Suspense fallback={null}>
+        <OAuthHandler />
+      </Suspense>
+
       {/* Profile Header */}
       <div
         className="rounded-2xl p-8 mb-8 text-white relative overflow-hidden"

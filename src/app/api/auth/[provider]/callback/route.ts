@@ -4,6 +4,7 @@ import { getOAuthConfig } from '@/lib/oauth-config';
 
 interface TokenResponse {
   access_token: string;
+  refresh_token?: string;
   expires_in?: number;
   id_token?: string;
   scope?: string;
@@ -76,21 +77,53 @@ export async function GET(
       id: userProfile.id,
       email: userProfile.email,
       name: userProfile.name || null,
-      image: userProfile.picture || null,
+      picture: userProfile.picture || null,
       provider: provider as 'google' | 'kakao' | 'naver',
-      accessToken: tokenResponse.access_token,
       tokenExpiry: tokenResponse.expires_in
         ? Date.now() + tokenResponse.expires_in * 1000
         : undefined,
     };
 
-    // Encode user for redirect (frontend will decode with parseUserFromUrl)
-    const userData = Buffer.from(JSON.stringify(user)).toString('base64');
+    // Create redirect response
     const redirectUrl = new URL(redirectPath, request.url);
-    redirectUrl.searchParams.set('user', userData);
-
-    // Create response with redirect
     const response = NextResponse.redirect(redirectUrl);
+
+    // Set httpOnly access token cookie (24 hours)
+    const accessTokenMaxAge = tokenResponse.expires_in || 24 * 60 * 60;
+    response.cookies.set('access_token', tokenResponse.access_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: accessTokenMaxAge,
+    });
+
+    // Set httpOnly refresh token cookie (30 days) if provided
+    if (tokenResponse.refresh_token) {
+      response.cookies.set('refresh_token', tokenResponse.refresh_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 30 * 24 * 60 * 60,
+      });
+    }
+
+    // Store user data in temporary cookie for hydration (not httpOnly, expires in 1 minute)
+    response.cookies.set('user_data', JSON.stringify({
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      picture: user.picture,
+      provider: user.provider,
+      tokenExpiry: user.tokenExpiry,
+    }), {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60, // 1 minute for hydration only
+    });
 
     // Clear OAuth state cookie
     response.cookies.delete('oauth_state');

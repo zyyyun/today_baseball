@@ -18,20 +18,6 @@ export async function GET(request: Request) {
   }
 
   try {
-    // 팀 이름이 있으면 검색 쿼리에 추가
-    const teamNames: { [key: string]: string } = {
-      SSG: "SSG 랜더스",
-      LG: "LG 트윈스",
-      KIA: "기아 타이거즈",
-      KT: "KT 위즈",
-      NC: "NC 다이노스",
-      DOOSAN: "두산 베어스",
-      SAMSUNG: "삼성 라이온즈",
-      LOTTE: "롯데 자이언츠",
-      KIWOOM: "키움 히어로즈",
-      HANWHA: "한화 이글스",
-    }
-
     // query 파라미터에 이미 완성된 검색 키워드가 들어있으므로 그대로 사용
     // (kbo-data.ts에서 카테고리에 따라 키워드를 구성하여 전달)
     const searchQuery = query
@@ -100,6 +86,7 @@ export async function GET(request: Request) {
     }
 
     // 비디오 ID 목록 가져오기
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const videoIds = data.items.map((item: any) => item.id.videoId).join(",")
 
     // 비디오 상세 정보 가져오기 (조회수, 영상 길이 등)
@@ -139,6 +126,7 @@ export async function GET(request: Request) {
     }
 
     // 쇼츠 영상인지 확인하는 함수
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const isShorts = (item: any): boolean => {
       const snippet = item.snippet
       const contentDetails = item.contentDetails
@@ -158,8 +146,11 @@ export async function GET(request: Request) {
     }
 
     // Highlight 형식으로 변환하고 쇼츠 영상 필터링
-    const highlights = detailData.items
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const highlights = (detailData.items as any[])
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .filter((item: any) => !isShorts(item)) // 쇼츠 영상 제외
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .map((item: any) => {
         const snippet = item.snippet
         const stats = item.statistics

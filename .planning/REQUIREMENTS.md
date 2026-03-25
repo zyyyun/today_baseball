@@ -1,193 +1,115 @@
-# Requirements
-
-**Generated:** 2025-03-25
-**Source:** /gsd:new-project research synthesis
-**Status:** Ready for roadmap generation
-
----
+# Today Baseball - 요구사항 명세서
 
 ## Functional Requirements
 
-### FR-AUTH-001: Social Login (Google)
-- User can click "Login with Google" button on mypage
-- OAuth callback handler exchanges code for token
-- User profile (name, email, avatar) displayed on mypage
-- Logout button clears session
-- **Acceptance:** OAuth flow completes without errors; user sees profile name after login
+### F1. 경기 일정 조회
+- 오늘의 경기 및 예정된 경기 정보 표시
+- 경기 시간, 대전팀, 경기장 정보 포함
+- 팀 선택 시 해당 팀 경기만 강조 표시
+- **Status:** ✓ 구현됨
 
-### FR-AUTH-002: Social Login (Kakao)
-- User can click "Login with Kakao" button on mypage
-- OAuth flow handles Kakao-specific email scope requirement
-- User profile synchronized with login state
-- Account linking: same email across providers maps to single account (prevent duplicates)
-- **Acceptance:** Kakao OAuth completes; email extracted correctly; multiple logins with same email map to same account
+### F2. 선수 기록 및 순위 조회
+- KBO 팀 순위 (승패율, 게임차 등)
+- 개별 선수 통계 (타율, 홈런, RBI 등)
+- 검색 및 필터링 기능
+- **Status:** ✓ 구현됨
 
-### FR-AUTH-003: Social Login (Naver)
-- User can click "Login with Naver" button on mypage
-- OAuth flow handles Naver's 20-hour token lifetime (no refresh tokens)
-- User re-authenticates seamlessly when token expires
-- **Acceptance:** Naver OAuth completes; token expiry handled gracefully
+### F3. 경기 하이라이트 검색 및 시청
+- YouTube에서 경기 하이라이트 영상 검색
+- 팀별 최신 영상 자동 표시
+- 영상 플레이어 제공
+- **Status:** ✓ 구현됨
 
-### FR-PERSIST-001: User Profile Persistence
-- After login, user profile (name, avatar) persists across app refreshes
-- User session stored in localStorage (v1)
-- On app mount, auto-restore session if valid token exists
-- **Acceptance:** Refresh page → profile still visible; logout → profile gone
+### F4. 팀 선택 및 맞춤 경험
+- 사용자가 선호 팀 선택
+- 선호 팀 UI 테마 적용 (팀 색상)
+- 선호도 localStorage에 저장
+- **Status:** ✓ 구현됨
 
-### FR-PERSIST-002: Team Selection Sync to Auth
-- After login, user's favorite team selection persists with account
-- Team color theme follows selected team
-- localStorage maintains both logged-out and logged-in team selection
-- **Acceptance:** User logged out has team selection; user logged in has team selection; survives refresh
+### F5. 사용자 인증 (Google OAuth)
+- Google 로그인 버튼 제공
+- OAuth 2.0 표준 프로토콜 사용
+- 사용자 정보 (이름, 이메일, 프로필사진) 저장
+- 토큰 기반 세션 관리
+- **Status:** ⏳ 진행 중
 
-### FR-FAV-001: Highlight Favorites (Login Gated)
-- Logged-in users can mark highlights as "favorite" or "watched"
-- Favorite list stored in localStorage (v1)
-- Non-logged-in users see "Login to save favorites" message
-- **Acceptance:** Logged-in user marks favorite → badge shows; refresh → badge persists; non-logged-in see gate
+### F6. 사용자 프로필 및 마이페이지
+- 로그인한 사용자의 프로필 정보 표시
+- 로그아웃 기능
+- 프로필 수정 페이지
+- **Status:** ⏳ 진행 중
 
-### FR-UI-001: Login/Logout UI on Mypage
-- Mypage displays:
-  - Login buttons (Google, Kakao, Naver) when logged out
-  - Profile card (name, avatar, logout button) when logged in
-- Clean, mobile-friendly button layout
-- Error messages displayed if OAuth fails
-- **Acceptance:** Mypage UI matches design spec; all buttons functional; errors readable
-
-### FR-SECURITY-001: State Parameter Validation
-- All OAuth flows include cryptographically secure state parameter
-- State validated in callback (CSRF protection)
-- Invalid state → error message (never silently ignore)
-- **Acceptance:** State parameter present in all provider redirects; validation code present
-
-### FR-SECURITY-002: Token Expiry Handling
-- When JWT token expires, graceful degradation (show "session expired" message)
-- Logout clears all tokens
-- User can re-login without data loss
-- **Acceptance:** Token expiry doesn't cause app crash; logout removes session; re-login works
-
----
+### F7. 즐겨찾기 기능
+- 사용자가 즐겨하는 영상/경기 저장
+- 마이페이지에서 즐겨찾기 목록 조회
+- 즐겨찾기 추가/제거
+- **Status:** ⏳ 계획 중
 
 ## Non-Functional Requirements
 
-### NFR-SECURITY-001: No Hardcoded Secrets
-- All OAuth credentials in `.env.local` (not committed)
-- NEXTAUTH_SECRET generated with `openssl rand -base64 32`
-- No API keys, client secrets, or tokens in source code
-- **Verification:** .gitignore blocks .env.local; secrets audit passes
+### NF1. 성능
+- 초기 페이지 로딩: < 3초
+- 경기 일정 조회: < 1초
+- 영상 검색: < 2초
+- 반응형 - 모바일(320px), 태블릿(768px), 데스크톱(1024px)
 
-### NFR-SECURITY-002: Password-Free Auth
-- No email/password authentication (OAuth only)
-- No password storage, password reset, or password recovery flows
-- Reduces attack surface, eliminates password breach liability
-- **Verification:** No password-related code in codebase
+### NF2. 보안
+- API 키는 환경 변수로 관리
+- 사용자 토큰은 httpOnly 쿠키 또는 localStorage 저장
+- CSRF 보호 (OAuth state parameter)
+- 민감한 정보는 백엔드에서만 처리
 
-### NFR-PERF-001: Fast Auth Flow
-- OAuth redirect and callback < 3 seconds (typical network)
-- No blocking operations on auth path
-- Profile display instant after redirect
-- **Verification:** OAuth flow timed; localStorage persist < 100ms
+### NF3. 호환성
+- 최신 Chrome, Firefox, Safari, Edge 지원
+- iOS Safari 및 Android Chrome 지원
+- IE 미지원
 
-### NFR-COMPAT-001: Mobile-Friendly Auth UI
-- OAuth buttons and profile card responsive on mobile (< 768px)
-- Touch-friendly button size (≥ 44px)
-- Portrait/landscape orientation supported
-- **Verification:** UI tested on mobile devices; no horizontal scroll
-
-### NFR-COMPAT-002: Browser Session Persistence
-- Works in private/incognito mode (localStorage available)
-- Works in all modern browsers (Chrome, Firefox, Safari, Edge)
-- Cross-domain OAuth redirects work (mypage → provider → mypage)
-- **Verification:** Manual testing on target browsers; redirect flow logged
-
-### NFR-RELIABILITY-001: Graceful Offline Behavior
-- App doesn't crash if OAuth request fails (network error)
-- User can retry OAuth login without refreshing page
-- Error message guides user (e.g., "Check internet connection")
-- **Verification:** Network errors handled; retry mechanism present; errors logged
-
----
-
-## Domain Constraints
-
-### CONSTRAINT-TIMELINE: v1.0 Scope
-- OAuth v1.0 ships with Google + Kakao + Naver
-- localStorage for persistence (no backend database)
-- No push notifications, no email verification, no account linking UI
-- **Rationale:** Fast MVP launch; backend sync planned for v1.1
-
-### CONSTRAINT-STORAGE: localStorage Only
-- v1.0 data persists client-side only
-- User loses session on device switch (acceptable for v1)
-- v1.1 will add backend sync via Firestore or custom API
-- **Rationale:** Reduces backend complexity for MVP
-
-### CONSTRAINT-OAUTH-PROVIDERS: Three Providers
-- Google (international, highest reach)
-- Kakao (Korean market dominance, 40% market share)
-- Naver (Korean market dominance, 35% market share)
-- **Rationale:** Google covers non-Korean users; Kakao + Naver essential for Korean audience
-
-### CONSTRAINT-UI-LOCATION: Mypage Only
-- Login UI confined to mypage (no navbar login button)
-- Other pages show features as available; non-logged-in users see gates
-- Keeps navbar clean, reduces friction for browsing
-- **Rationale:** User preference; simplifies component lifecycle
-
----
-
-## Table Stakes (Must Have v1.0)
-
-| Feature | Why | Risk if Missing |
-|---------|-----|-----------------|
-| Google OAuth | Reach beyond Korea | App unusable for international audience |
-| Kakao OAuth | 40% of Korean market | Alienates largest Korean user segment |
-| Naver OAuth | 35% of Korean market | Alienates second-largest Korean segment |
-| Token expiry handling | Prevents random logouts | Users frustrated, trust damaged |
-| State validation | CSRF protection | Security vulnerability, account hijacking |
-| Logout | Session cleanup | Users can't switch accounts without browser restart |
-
----
-
-## Differentiators (v1.1+)
-
-| Feature | Why | Deferral |
-|---------|-----|----------|
-| Email verification | Prevent fake accounts | Low risk; v1 trusts provider verification |
-| Multi-team following | Engage fans with 2+ teams | Complex; Phase 2 after auth stable |
-| Game reminders | Time-sensitive alerts | Requires backend; deferred to v1.1 |
-| Account linking UI | Same account across providers | Edge case; most users use one provider |
-| Cloud persistence | Cross-device sync | Backend required; v1.1 with Firestore |
-
----
+### NF4. 확장성
+- 향후 추가 소셜 로그인 (Kakao, Naver) 대비
+- 데이터베이스 연동 대비
+- 푸시 알림 기능 대비
 
 ## Out of Scope (v1.0)
 
-| Feature | Why |
-|---------|-----|
-| Email/password auth | OAuth only; no password management |
-| Two-factor auth | Complex; not required for fan app |
-| Account deletion | Legal/data retention implications; defer to v1.1 |
-| SAML enterprise auth | Target is individual fans, not enterprises |
-| Sign-up with email | OAuth sign-up only; no registration forms |
+- [ ] 푸시 알림
+- [ ] 클라우드 데이터베이스 (v1.1 이상)
+- [ ] 경기 실시간 알림
+- [ ] 다른 소셜 로그인 (Kakao, Naver) - Phase 2 이상
+- [ ] 사용자 커뮤니티 기능
+- [ ] 광고
+- [ ] 결제 기능
+
+## Acceptance Criteria
+
+### Phase 1 (Google OAuth)
+- [ ] AuthContext 구현 및 useAuth 훅 제공
+- [ ] Google OAuth 콜백 라우트 구현
+- [ ] LoginModal 및 OAuthButton 컴포넌트 제공
+- [ ] 토큰 저장 및 세션 관리 (localStorage)
+- [ ] 토큰 만료 시 재인증
+- [ ] CSRF 보호 (state parameter)
+
+### Phase 2 (프로필 및 즐겨찾기)
+- [ ] 마이페이지 레이아웃 구현
+- [ ] 사용자 프로필 표시 (이름, 이메일, 사진)
+- [ ] 로그아웃 기능
+- [ ] 즐겨찾기 CRUD 기능
+- [ ] 즐겨찾기 UI 통합
+
+### Phase 3 (추가 로그인 및 마무리)
+- [ ] Kakao OAuth 구현
+- [ ] Naver OAuth 구현
+- [ ] 계정 연동 (동일 이메일)
+- [ ] 전체 테스트
+- [ ] 배포 준비
+
+## Success Metrics
+
+- 사용자가 5초 이내에 경기 정보 조회 가능
+- 로그인 프로세스 < 30초
+- 모바일에서 100점 이상의 Lighthouse 성능 점수
+- 0 콘솔 에러
 
 ---
 
-## Acceptance Criteria (Done Definition)
-
-Phase 1 is complete when:
-
-- [ ] All 3 providers (Google, Kakao, Naver) have working OAuth flows
-- [ ] User can login, see profile, logout without errors
-- [ ] Profile persists across refresh (localStorage intact)
-- [ ] Token expiry handled gracefully (no crashes)
-- [ ] State parameter validation prevents CSRF
-- [ ] Mypage UI displays correctly on mobile
-- [ ] All credentials in .env.local (none in source)
-- [ ] OAuth setup documented (redirect URLs, scopes)
-- [ ] Manual testing confirms full flow on all providers
-- [ ] Security checklist passed (OWASP basics)
-
----
-
-*Document reflects research synthesis from domain ecosystem research.*
+*Last updated: 2025-03-25*

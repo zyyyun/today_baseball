@@ -1,105 +1,76 @@
-# KBO 야구 팬앱
+# Today Baseball - 야구 정보 웹앱
 
 ## What This Is
 
-KBO 리그 경기 정보, 하이라이트, 팀 순위 통계를 한눈에 보는 앱. 사용자가 선호 팀을 선택하면 맞춤형 정보를 제공합니다. 로그인을 통해 즐겨찾기와 선호도를 저장할 수 있습니다.
+야구팬들을 위한 종합 야구 정보 플랫폼. 경기 일정 조회, 선수 기록 통계, 관련 영상(하이라이트) 찾기 등을 한 곳에서 제공하는 웹 애플리케이션입니다.
 
 ## Core Value
 
-**사용자의 선호 팀 기반 맞춤형 야구 정보 경험 제공**
+**야구팬들이 경기 정보, 통계, 영상을 빠르고 쉽게 찾을 수 있는 경험 제공**
 
-## Requirements
+## Requirements (Validated)
 
-### Validated
+### Existing Features
+- ✓ 경기 일정 조회 (Schedule 페이지)
+- ✓ 선수 기록 및 팀 순위 (Records 페이지)
+- ✓ YouTube 하이라이트 영상 검색 및 시청 (Highlights 페이지)
+- ✓ 팀 선택 및 맞춤 UI (Team Selector)
+- ✓ 반응형 디자인 (Tailwind CSS)
 
-✓ 팀별 맞춤 홈페이지 (색상 테마 적용) — existing
-✓ 경기 일정 페이지 — existing
-✓ YouTube 하이라이트 검색 및 시청 — existing
-✓ KBO 팀 순위 및 선수 기록 조회 — existing
-✓ localStorage 기반 팀 선택 유지 — existing
-✓ Tailwind CSS 반응형 UI — existing
-
-### Active
-
-- [ ] **Google / Kakao / Naver 소셜 로그인**
-  - Google OAuth 2.0 연동
-  - Kakao 로그인 연동
-  - Naver 로그인 연동
-  - 로그인 상태 관리 (React Context)
-
-- [ ] **로그인 후 사용자 프로필**
-  - 사용자 정보 저장 (이름, 이메일, 프로필 사진)
-  - 마이페이지에서 로그인/로그아웃 관리
-  - localStorage로 로컬 유지 (v1)
-
-- [ ] **로그인 연동 기능**
-  - 하이라이트 즐겨찾기 (로그인 필수)
-  - 좋아하는 팀 저장 (로그인 후 동기화)
-  - 즐겨찾기 localStorage 저장
-
-### Out of Scope
-
-- 푸시 알림 — v2 이상
-- 클라우드 데이터베이스 연동 — v1.1 이상
-- 경기 예약/상황알림 — v2 이상
-- 다른 소셜 로그인 (Twitter, Facebook 등) — v2 이상
-- 사용자 커뮤니티 기능 — v2 이상
+### In Progress / Todo
+- [ ] 사용자 인증 시스템 (Google OAuth)
+- [ ] 사용자 프로필 및 마이페이지
+- [ ] 즐겨찾기/선호 설정 저장
 
 ## Context
 
-**Current Codebase State:**
+**Current Codebase:**
+- Framework: Next.js 15 (Canary)
+- UI: React 19, TypeScript 5, Tailwind CSS v4
+- Components: Lucide React icons
+- Data Sources: YouTube API, KBO Official API
+- State Management: React Context + localStorage
 
-- 프레임워크: Next.js 15 canary + React 19 + TypeScript 5
-- 스타일링: Tailwind CSS v4 + lucide-react
-- 상태 관리: React Context + localStorage
-- 데이터 소스:
-  - YouTube Data API v3 (하이라이트)
-  - KBO 공식 웹서비스 (경기, 순위, 기록)
-
-**Known Issues:**
-
-- YouTube API 키 소스 코드에 하드코딩됨 (보안 문제)
-- KBO 데이터 API 호출 CORS 이슈 가능성
-- 테스트 커버리지 0% (테스트 없음)
-- mock 데이터 범람 (실제 API 미연동 부분 많음)
+**Constraints:**
+- YouTube API key 보안 문제 (현재 하드코딩)
+- KBO API CORS 이슈 가능성
+- 테스트 커버리지 없음
+- 모바일 최적화 필요
 
 **User Base:**
-
-한국 KBO 리그 팬들, 특정 팀의 충성도 높은 팬층
+한국 KBO 리그 팬들, 야구 정보 관심자
 
 ## Constraints
 
-- **기술**: Next.js 15 canary 사용 (불안정, 나중에 stable 버전으로 마이그레이션 필요)
-- **보안**: 환경 변수로 API 키 관리 필수 (현재 하드코딩 문제)
-- **성능**: 경기 시작 시간대의 실시간 조회 고려 필요
-- **호환성**: 모바일 반응형 필수 (대부분 앱을 모바일로 사용)
+- **Tech:** Next.js 15 canary (불안정, v1.1 후 stable로 마이그레이션)
+- **Security:** API 키는 환경 변수로 관리 필수
+- **Performance:** 경기 시간대 실시간 조회 고려
+- **Compatibility:** 모바일 반응형 필수 (주 사용층이 모바일)
 
-## Key Decisions
+## Timeline
 
-| Decision | Rationale | Outcome |
-|----------|-----------|---------|
-| React Context 기반 인증 | 간단한 프로젝트, 별도 백엔드 없음 | — Pending |
-| localStorage 로컬 저장 | v1에서 빠른 출시, 클라우드는 v1.1 | — Pending |
-| 마이페이지 전용 로그인 UI | 다른 페이지 간결함 유지 | — Pending |
-| Kakao/Naver 우선 | 한국 사용자 대상 | — Pending |
+- **Phase 1:** 사용자 인증 시스템 (Google OAuth, AuthContext) - 5-7일
+- **Phase 2:** 사용자 프로필 및 즐겨찾기 - 4-5일
+- **Phase 3:** 추가 소셜 로그인 및 마무리 - 3-4일
+- **Total:** 12-16일 (목표: 2-4주 이내)
 
-## Evolution
+## Decisions
 
-This document evolves at phase transitions and milestone boundaries.
+| Decision | Rationale |
+|----------|-----------|
+| Google OAuth 우선 | 한국 사용자도 쉽게 사용 가능 |
+| localStorage v1 | 빠른 출시, 클라우드 DB는 v1.1 |
+| React Context 인증 | 간단함, 별도 백엔드 불필요 |
+| 마이페이지 전용 로그인 UI | 다른 페이지 간결함 유지 |
 
-**After each phase transition:**
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
+## Success Criteria
 
-**After each milestone:**
-1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
-4. Update Context with current state
+- [ ] 기본 야구 정보 조회 안정적
+- [ ] Google OAuth 완벽히 작동
+- [ ] 사용자가 로그인하여 설정 저장 가능
+- [ ] 모바일에서 원활하게 작동
+- [ ] 초기 로딩 < 3초
 
 ---
 
-*Last updated: 2025-03-25 after initialization*
+*Last updated: 2025-03-25 (New Project Initialization)*

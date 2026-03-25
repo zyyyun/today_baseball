@@ -1,176 +1,155 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: — Authentication & Personalization
-status: executing
-last_updated: "2026-03-25T01:33:11.553Z"
+milestone_name: 사용자 인증 및 개인화
+status: planning
+last_updated: "2025-03-25"
 progress:
   total_phases: 3
-  completed_phases: 1
-  total_plans: 4
-  completed_plans: 3
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
 ---
 
-# Project State
+# 프로젝트 상태
 
-**Updated:** 2025-03-25 (after /gsd:new-project initialization)
-**Status:** Executing Phase 1
-
----
-
-## Project Reference
-
-See: `.planning/PROJECT.md` (updated 2025-03-25)
-
-**Core value:** Provide user-centric authenticated experience for KBO fan engagement
-**Current focus:** Phase 1 — Authentication Foundation (Google + Auth Context)
-**Milestone:** v1.0 — Authentication & Personalization (10-14 days)
+**업데이트:** 2025-03-25 (새 프로젝트 초기화)
+**상태:** 계획 수립 중
 
 ---
 
-## Completion Status
+## 프로젝트 정보
 
-### Planning Phase
+참조: `.planning/PROJECT.md`
 
-- [x] Codebase mapped (`.planning/codebase/`)
-- [x] PROJECT.md written
-- [x] Workflow config set (YOLO mode, coarse, parallel, research enabled)
-- [x] Domain research completed (STACK, ARCHITECTURE, FEATURES, PITFALLS)
-- [x] REQUIREMENTS.md written
-- [x] ROADMAP.md written
-- [ ] Phase 1 planned (awaiting `/gsd:plan-phase 1`)
-- [ ] Phase 1 executed
-- [ ] Phase 2 planned
-- [ ] Phase 2 executed
-- [ ] Phase 3 planned
-- [ ] Phase 3 executed
-
-### Key Artifacts
-
-| File | Status | Purpose |
-|------|--------|---------|
-| `.planning/PROJECT.md` | ✓ Complete | Project context, vision, scope |
-| `.planning/REQUIREMENTS.md` | ✓ Complete | 16 functional/non-functional requirements |
-| `.planning/ROADMAP.md` | ✓ Complete | 3-phase structure, 10-14 day timeline |
-| `.planning/config.json` | ✓ Complete | YOLO mode, coarse phases, parallel execution |
-| `.planning/codebase/` | ✓ Complete | 7 codebase analysis docs (stack, architecture, concerns, etc.) |
-| `.planning/research/` | ✓ Complete | 8 research documents (stack, architecture, features, pitfalls, checklists) |
+**핵심 가치:** 야구팬들이 경기 정보, 통계, 영상을 빠르고 쉽게 찾을 수 있는 경험 제공
+**현재 초점:** Phase 1 — Google OAuth 인증 시스템
+**마일스톤:** v1.0 — 사용자 인증 및 개인화 (2-4주)
 
 ---
 
-## Decisions Made
+## 완료 상태
 
-| Decision | Status | Notes |
-|----------|--------|-------|
-| NextAuth.js 5.x for OAuth | ✓ Locked | Industry standard, custom provider support, Next.js 15 compatible |
-| localStorage v1, backend v1.1 | ✓ Locked | Fast MVP, documented security profile, migration path planned |
-| Google → Kakao → Naver order | ✓ Locked | Google foundation, Kakao 40% market, Naver 35% market |
-| Email-based account linking | ✓ Locked | Prevents duplicate accounts, standard UX |
-| Mypage-only login UI | ✓ Locked | User preference, simplifies navbar, reduces friction |
-| No email/password auth | ✓ Locked | OAuth only, reduces password-related risks |
+### 계획 단계
 
----
-- [Phase 01-authentication-foundation-google-auth]: Web Crypto API used for generateState() — browser-compatible, works in both browser and Node.js v16+
-- [Phase 01-authentication-foundation-google-auth]: State validated against httpOnly cookie - server-side CSRF protection before token exchange
-- [Phase 01-authentication-foundation-google-auth]: User data base64-encoded in redirect URL - frontend decodes with parseUserFromUrl()
-- [Phase 01-authentication-foundation-google-auth]: .gitignore negation !.env.local.example allows example file committed while .env.local stays protected
-- [Phase 01-authentication-foundation-google-auth]: Client-side authorization URL built using NEXT_PUBLIC env vars — server-side oauth-config.ts inaccessible from browser
-- [Phase 01-authentication-foundation-google-auth]: Google profile image domain lh3.googleusercontent.com added to Next.js image allowlist
+- [x] 프로젝트 초기화 완료
+- [x] PROJECT.md 작성
+- [x] REQUIREMENTS.md 작성
+- [x] ROADMAP.md 작성
+- [x] config.json 설정
+- [ ] Phase 1 계획 수립 (`/gsd:plan-phase 1`)
+- [ ] Phase 1 실행
+- [ ] Phase 2 계획 수립
+- [ ] Phase 2 실행
+- [ ] Phase 3 계획 수립
+- [ ] Phase 3 실행
 
-## Known Issues / Technical Debt
+### 핵심 산출물
 
-### From Codebase Map (`.planning/codebase/CONCERNS.md`)
-
-**Critical:**
-
-- YouTube API key hardcoded in source (security issue) — will address in Phase 1 (.env migration)
-
-**High:**
-
-- KBO data API called from client (CORS risk) — document in Phase 1, design API proxy for Phase 2
-- No test coverage (0%) — defer to Phase 1.1 with auth tests
-- Next.js 15 canary (unstable) — note risk, plan stable upgrade path for v1.1
-
-### For This Auth Initiative
-
-**None yet.** Research complete, requirements clear, architecture defined.
+| 파일 | 상태 | 목적 |
+|------|------|------|
+| `.planning/PROJECT.md` | ✓ 완료 | 프로젝트 개요 및 비전 |
+| `.planning/REQUIREMENTS.md` | ✓ 완료 | 7개 기능 + 4개 비기능 요구사항 |
+| `.planning/ROADMAP.md` | ✓ 완료 | 3개 Phase 구조, 2-4주 일정 |
+| `.planning/config.json` | ✓ 완료 | Balanced 모드, Coarse 단계, 병렬 실행 |
 
 ---
 
-## Blockers
+## 주요 결정 사항
 
-None. Ready to proceed to Phase 1 planning.
+| 결정 | 근거 |
+|------|------|
+| Google OAuth 우선 | 한국 사용자도 쉽게 사용 가능 |
+| localStorage v1 | 빠른 출시, 클라우드 DB는 v1.1에서 |
+| React Context 인증 | 간단함, 별도 백엔드 불필요 |
+| 마이페이지 전용 로그인 | 다른 페이지 간결함 유지 |
+| Next.js 15 canary 유지 | 현재 기존 코드 기반, v1.1에서 업그레이드 |
 
 ---
 
-## Next Steps
+## 기술 스택
 
-**Immediate:**
+- **프레임워크:** Next.js 15 (Canary)
+- **UI:** React 19, TypeScript 5
+- **스타일:** Tailwind CSS v4
+- **아이콘:** Lucide React
+- **상태관리:** React Context + localStorage
+- **인증:** Google OAuth 2.0 (Phase 1), Kakao/Naver (Phase 3)
+- **데이터소스:** YouTube API, KBO Official API
+
+---
+
+## 알려진 이슈 / 기술 부채
+
+### Critical
+- YouTube API 키 하드코딩 (보안) → Phase 1에서 환경 변수로 이전
+
+### High
+- KBO API 클라이언트에서 호출 (CORS 위험) → Phase 2에서 프록시 구축 검토
+- 테스트 커버리지 0% → Phase 1.1에서 추가
+- Next.js 15 canary (불안정) → v1.1에서 stable 마이그레이션
+
+---
+
+## 차단 사항
+
+없음. Phase 1 계획 수립 준비 완료.
+
+---
+
+## 다음 단계
+
+**즉시 실행:**
 
 ```
 /gsd:plan-phase 1
 ```
 
-This will create Phase 1 plan with detailed tasks for:
+이것이 다음을 생성합니다:
+- Phase 1 상세 계획
+- Google OAuth 구현 Task 분해
+- 실행 가능한 todos
 
-- AuthContext + useAuth hook
-- Google OAuth callback route
-- OAuthButton + LoginModal components
-- localStorage session management
-- Token expiry + error handling
-- Security validation (state parameter, CSRF)
-
-**After Phase 1 planning:**
-
-- Execute Phase 1
-- Manual testing (Google OAuth flow)
-- Phase 2 planning (Kakao)
+**Phase 1 계획 후:**
+- Phase 1 실행
+- 통합 테스트
+- Phase 2 계획 수립
 
 ---
 
-## Configuration
+## 설정
 
-From `.planning/config.json`:
+`.planning/config.json`에서:
 
-- **Mode:** YOLO (auto-approve all steps)
-- **Granularity:** Coarse (3-5 phases)
-- **Parallelization:** Yes (independent plans run together)
-- **Git:** Commit planning docs
-- **Research:** Yes (before each phase)
-- **Plan check:** Yes (verify plans achieve goals)
-- **Verification:** Yes (confirm work matches requirements)
-- **AI Models:** Balanced (Sonnet for most agents)
-
----
-
-## Roadmap Reference
-
-See `.planning/ROADMAP.md` for full phase breakdown:
-
-- **Phase 1:** Google OAuth (5-7 days)
-- **Phase 2:** Kakao + Favorites (3-4 days)
-- **Phase 3:** Naver + Completion (2-3 days)
+- **모드:** Balanced (신중한 접근)
+- **단계:** Coarse (3개 Phase)
+- **병렬화:** 활성화
+- **Git:** 계획 문서 커밋
+- **연구:** 활성화 (각 Phase 전)
+- **계획 검증:** 활성화 (목표 달성 확인)
+- **검증:** 활성화 (작업 결과 확인)
+- **AI 모델:** Balanced (대부분 Sonnet)
 
 ---
 
-## Team
+## 팀
 
-**Owner:** User (vision, decisions, acceptance testing)
-**AI Agent:** Claude (planning, implementation, verification)
-**Stakeholders:** KBO fan community (future)
-
----
-
-## Success Criteria (v1.0 Shipping)
-
-- [ ] All 3 OAuth providers working
-- [ ] User can login, save favorites, switch teams
-- [ ] No security vulnerabilities
-- [ ] Mobile-friendly
-- [ ] Documented setup
-
-See `.planning/REQUIREMENTS.md` for detailed acceptance criteria.
+- **오너:** 사용자 (비전, 결정, 수용 테스트)
+- **AI 에이전트:** Claude (계획, 구현, 검증)
+- **스테이크홀더:** KBO 팬 커뮤니티 (향후)
 
 ---
 
-*This document tracks project state and keeps goals visible at a glance.*
+## 성공 기준 (v1.0 출시)
+
+- [ ] 모든 3개 OAuth 제공자 작동
+- [ ] 사용자가 로그인하여 설정 저장 가능
+- [ ] 보안 취약점 없음
+- [ ] 모바일 친화적
+- [ ] 문서 완성
+
+`.planning/REQUIREMENTS.md`에서 상세 수용 기준 확인.
+
+---
+
+*이 문서는 프로젝트 상태를 추적하고 목표를 시야에 유지합니다.*
