@@ -2,16 +2,16 @@
 
 import { useState } from "react"
 import type { Highlight } from "@/types"
-import { Play, Heart, Eye } from "lucide-react"
+import { Play, Eye } from "lucide-react"
 import Image from "next/image"
+import FavoriteButton from "@/components/favorites/favorite-button"
 
 interface HighlightCardProps {
   highlight: Highlight
-  onToggleFavorite?: (id: string) => void
   isFavorite?: boolean
 }
 
-export default function HighlightCard({ highlight, onToggleFavorite, isFavorite = false }: HighlightCardProps) {
+export default function HighlightCard({ highlight, isFavorite = false }: HighlightCardProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [imageError, setImageError] = useState(false)
 
@@ -56,18 +56,20 @@ export default function HighlightCard({ highlight, onToggleFavorite, isFavorite 
           </div>
         </div>
 
-        {/* Favorite Button */}
-        {onToggleFavorite && (
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              onToggleFavorite(highlight.id)
-            }}
-            className="absolute top-2 right-2 p-2 bg-white bg-opacity-80 rounded-full hover:bg-opacity-100 transition-all"
-          >
-            <Heart className={`w-4 h-4 ${isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"}`} />
-          </button>
-        )}
+        {/* Favorite Button (now uses FavoriteButton component) */}
+        <div
+          className="absolute top-2 right-2"
+          onClick={(e) => {
+            e.stopPropagation()
+          }}
+        >
+          <div className="p-2 bg-white bg-opacity-80 rounded-full hover:bg-opacity-100 transition-all">
+            <FavoriteButton
+              highlight={highlight}
+              isFavorite={isFavorite || false}
+            />
+          </div>
+        </div>
       </div>
 
       <div className="p-4">

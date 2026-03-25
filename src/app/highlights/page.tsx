@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import { useTeam } from "@/contexts/team-context"
+import { useFavorites } from "@/contexts/favorites-context"
 import HighlightCard from "@/components/highlight-card"
 import type { Highlight } from "@/types"
 import { Search } from "lucide-react"
@@ -11,13 +12,13 @@ const ITEMS_PER_PAGE = 12
 
 export default function HighlightsPage() {
   const { selectedTeam } = useTeam()
+  const { favorites, isFavorited } = useFavorites()
   const [highlights, setHighlights] = useState<Highlight[]>([])
   const [loading, setLoading] = useState(true)
   const [apiError, setApiError] = useState(false)
   const [activeCategory, setActiveCategory] = useState<"highlight" | "recent" | "legend" | "favorite">("recent")
   const [sortOrder, setSortOrder] = useState<"date" | "relevance">("relevance")
   const [searchQuery, setSearchQuery] = useState("")
-  const [favorites, setFavorites] = useState<string[]>([])
   const [displayedCount, setDisplayedCount] = useState(ITEMS_PER_PAGE)
   const observerTarget = useRef<HTMLDivElement>(null)
 
@@ -60,13 +61,13 @@ export default function HighlightsPage() {
     { key: "recent" as const, label: "최신", count: highlights.length },
     { key: "highlight" as const, label: "하이라이트", count: highlights.length },
     { key: "legend" as const, label: "레전드", count: highlights.length },
-    { key: "favorite" as const, label: "즐겨찾기", count: favorites.length },
+    { key: "favorite" as const, label: "즐겨찾기", count: favorites.filter(f => highlights.some(h => h.id === f.id)).length },
   ]
 
   const filteredHighlights = (activeCategory === "favorite" ? allHighlightsForFavorites : highlights).filter((highlight) => {
     // Category filter
     if (activeCategory === "favorite") {
-      if (!favorites.includes(highlight.id)) return false
+      if (!isFavorited(highlight.id)) return false
     }
 
     // Search filter
@@ -109,9 +110,6 @@ export default function HighlightsPage() {
     }
   }, [loading, hasMore])
 
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((fav) => fav !== id) : [...prev, id]))
-  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -204,8 +202,7 @@ export default function HighlightsPage() {
               <HighlightCard
                 key={highlight.id}
                 highlight={highlight}
-                onToggleFavorite={toggleFavorite}
-                isFavorite={favorites.includes(highlight.id)}
+                isFavorite={isFavorited(highlight.id)}
               />
             ))}
           </div>
