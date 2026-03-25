@@ -137,8 +137,11 @@ export async function GET(
       maxAge: 24 * 60 * 60, // 24 hours
     });
 
-    // Clear OAuth state cookie
-    response.cookies.delete('oauth_state');
+    // Clear OAuth state cookie (with matching path and sameSite options to ensure proper deletion)
+    response.cookies.delete('oauth_state', {
+      path: '/',
+      sameSite: 'lax',
+    });
 
     return response;
   } catch (error) {

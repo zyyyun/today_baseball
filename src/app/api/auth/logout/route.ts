@@ -7,7 +7,14 @@ export async function POST() {
   response.cookies.delete('access_token');
   response.cookies.delete('refresh_token');
   response.cookies.delete('user_data');
-  response.cookies.delete('oauth_state');
+  response.cookies.delete('oauth_state', {
+    path: '/',
+    sameSite: 'lax',
+  });
+  response.cookies.delete('active_provider', {
+    path: '/',
+    sameSite: 'lax',
+  });
 
   return response;
 }
