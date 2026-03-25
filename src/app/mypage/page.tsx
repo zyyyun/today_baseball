@@ -7,7 +7,8 @@ import { parseUserFromUrl } from '@/lib/auth-utils';
 import LoginModal from '@/components/auth/login-modal';
 import ProfileCard from '@/components/auth/profile-card';
 import { useTeam } from '@/contexts/team-context';
-import { Heart, Calendar, Settings, Trophy, TrendingUp } from 'lucide-react';
+import { useFavorites } from '@/contexts/favorites-context';
+import { Heart, Calendar, Settings, Trophy, TrendingUp, X } from 'lucide-react';
 import Image from 'next/image';
 
 // OAuth handler component wrapped in Suspense
@@ -35,10 +36,11 @@ function OAuthHandler() {
 export default function MyPage() {
   const { user, isAuthenticated, isLoading } = useAuth();
   const { selectedTeam, favoriteTeams } = useTeam();
+  const { favorites, removeFavorite } = useFavorites();
 
   const stats = [
     { label: '응원한 경기', value: '24', icon: Calendar },
-    { label: '즐겨찾기', value: '12', icon: Heart },
+    { label: '즐겨찾기', value: String(favorites.length), icon: Heart },
     { label: '시청 시간', value: '48h', icon: TrendingUp },
     { label: '획득 배지', value: '5', icon: Trophy },
   ];
@@ -165,10 +167,6 @@ export default function MyPage() {
               <Settings className="w-5 h-5 text-gray-400" />
               <span>알림 설정</span>
             </button>
-            <button className="w-full flex items-center gap-3 p-3 text-left hover:bg-gray-50 rounded-lg transition-colors">
-              <Heart className="w-5 h-5 text-gray-400" />
-              <span>즐겨찾기 관리</span>
-            </button>
           </div>
         </div>
       </div>
@@ -193,6 +191,46 @@ export default function MyPage() {
           </div>
         </div>
       )}
+
+      {/* Saved Videos Grid */}
+      <div className="bg-white rounded-lg shadow-sm p-6 mt-8">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">저장된 영상</h2>
+        {favorites.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {favorites.map((fav) => (
+              <div key={fav.id} className="relative bg-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                {/* Thumbnail */}
+                <div className="relative aspect-video w-full bg-gray-200">
+                  <Image
+                    src={fav.thumbnail}
+                    alt={fav.title}
+                    fill
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Remove button overlay */}
+                  <button
+                    onClick={() => removeFavorite(fav.id)}
+                    className="absolute top-1 right-1 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full p-1 transition-all"
+                    title="제거"
+                  >
+                    <X className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+                {/* Content */}
+                <div className="p-3">
+                  <h3 className="font-medium text-gray-900 text-sm line-clamp-2">{fav.title}</h3>
+                  <p className="text-xs text-gray-600 line-clamp-1 mt-1">{fav.channel}</p>
+                  {fav.gameDate && (
+                    <p className="text-xs text-gray-500 mt-2">{fav.gameDate}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-gray-500 py-8">아직 저장된 영상이 없습니다</p>
+        )}
+      </div>
     </div>
   );
 }
