@@ -27,10 +27,10 @@ export default function ProfileCard() {
     <div className="bg-white rounded-lg shadow-lg p-6 sm:p-4 max-w-md mx-auto">
       <div className="flex flex-col items-center">
         {/* User Avatar */}
-        {user.image && (
+        {user.picture && (
           <div className="w-24 h-24 sm:w-20 sm:h-20 relative mb-4">
             <Image
-              src={user.image}
+              src={user.picture}
               alt={user.name || 'Profile'}
               fill
               className="rounded-full object-cover"
