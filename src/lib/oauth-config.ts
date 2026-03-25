@@ -44,7 +44,28 @@ export function getOAuthConfig(provider: string): OAuthConfig {
       clientSecret,
       redirectUri,
     },
-    // Kakao and Naver will be added in Phase 2+
+    kakao: {
+      id: 'kakao',
+      name: 'Kakao',
+      authorization: 'https://kauth.kakao.com/oauth/authorize',
+      token: 'https://kauth.kakao.com/oauth/token',
+      userinfo: 'https://kapi.kakao.com/v2/user/me',
+      scopes: ['profile_nickname', 'profile_image', 'account_email'],
+      clientId,
+      clientSecret,
+      redirectUri,
+    },
+    naver: {
+      id: 'naver',
+      name: 'Naver',
+      authorization: 'https://nid.naver.com/oauth2.0/authorize',
+      token: 'https://nid.naver.com/oauth2.0/token',
+      userinfo: 'https://openapi.naver.com/v1/nid/me',
+      scopes: ['profile', 'email'],
+      clientId,
+      clientSecret,
+      redirectUri,
+    },
   };
 
   const config = configs[provider.toLowerCase()];
@@ -62,11 +83,19 @@ export function buildAuthorizationUrl(
 ): string {
   const config = getOAuthConfig(provider);
 
+  // Different providers use different scope delimiters
+  let scopeDelimiter = ' '; // Default: space
+  if (provider.toLowerCase() === 'kakao') {
+    scopeDelimiter = ','; // Kakao uses comma
+  } else if (provider.toLowerCase() === 'naver') {
+    scopeDelimiter = ' '; // Naver uses space
+  }
+
   const params = new URLSearchParams({
     client_id: config.clientId,
     redirect_uri: config.redirectUri,
     response_type: 'code',
-    scope: config.scopes.join(' '),
+    scope: config.scopes.join(scopeDelimiter),
     state,
     nonce, // For OpenID Connect (optional but recommended)
   });
