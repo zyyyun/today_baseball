@@ -111,7 +111,9 @@ export async function GET(
       });
     }
 
-    // Store user data in temporary cookie for hydration (not httpOnly, expires in 1 minute)
+    // Store user data in temporary cookie for hydration (not httpOnly, expires in 5 minutes)
+    // TTL extended from 60s to 300s to allow time for initial page load and hydration
+    // After 5 minutes, /api/auth/user endpoint will use access_token for validation
     response.cookies.set('user_data', JSON.stringify({
       id: user.id,
       email: user.email,
@@ -125,7 +127,7 @@ export async function GET(
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60, // 1 minute for hydration only
+      maxAge: 300, // 5 minutes for hydration only (extended from 60s)
     });
 
     // Store active provider for client-side tracking (not httpOnly for AuthContext access)
@@ -137,11 +139,8 @@ export async function GET(
       maxAge: 24 * 60 * 60, // 24 hours
     });
 
-    // Clear OAuth state cookie (with matching path and sameSite options to ensure proper deletion)
-    response.cookies.delete('oauth_state', {
-      path: '/',
-      sameSite: 'lax',
-    });
+    // Clear OAuth state cookie
+    response.cookies.delete('oauth_state');
 
     return response;
   } catch (error) {
