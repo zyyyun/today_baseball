@@ -60,3 +60,110 @@ export function isTokenExpired(tokenExpiry?: number): boolean {
   if (!tokenExpiry) return false;
   return Date.now() > tokenExpiry;
 }
+
+// ==========================================
+// OAuth Provider User Profile Interfaces
+// ==========================================
+
+/**
+ * Kakao OAuth user profile response format
+ * Reference: https://developers.kakao.com/docs/latest/ko/kakaologin/common
+ */
+export interface KakaoUserInfo {
+  id: number;
+  kakao_account: {
+    profile: {
+      nickname: string;
+      profile_image_url?: string;
+      thumbnail_image_url?: string;
+    };
+    email?: string;
+  };
+}
+
+/**
+ * Naver OAuth user profile response format
+ * Reference: https://developers.naver.com/docs/login/api
+ */
+export interface NaverUserInfo {
+  resultcode: string;
+  message: string;
+  response: {
+    id: string;
+    nickname?: string;
+    name?: string;
+    email?: string;
+    profile_image?: string;
+    birthday?: string;
+    birthyear?: string;
+    gender?: string;
+  };
+}
+
+/**
+ * Google OAuth user profile response format
+ * Reference: https://developers.google.com/identity/protocols/oauth2/openid-connect
+ */
+export interface GoogleUserInfo {
+  id: string;
+  email: string;
+  name?: string;
+  picture?: string;
+  verified_email?: boolean;
+}
+
+// ==========================================
+// User Profile Normalization
+// ==========================================
+
+/**
+ * Normalized user profile (unified across all OAuth providers)
+ */
+export interface NormalizedUserProfile {
+  id: string;
+  email: string;
+  name: string;
+  picture: string;
+}
+
+/**
+ * Normalize user profile data from any OAuth provider to a unified format.
+ *
+ * Handles provider-specific differences:
+ * - Kakao: id is numeric, must convert to string; email may be absent
+ * - Naver: response is wrapped in response.* structure; email often missing
+ * - Google: standard format
+ *
+ * All missing fields get reasonable defaults to ensure safe rendering.
+ */
+export function normalizeUserProfile(
+  provider: string,
+  data: KakaoUserInfo | NaverUserInfo | GoogleUserInfo
+): NormalizedUserProfile {
+  if (provider.toLowerCase() === 'kakao') {
+    const kakaoData = data as KakaoUserInfo;
+    return {
+      id: String(kakaoData.id), // Kakao ID is numeric, convert to string
+      email: kakaoData.kakao_account?.email || 'no-email@kakao.local',
+      name: kakaoData.kakao_account?.profile?.nickname || 'Kakao User',
+      picture: kakaoData.kakao_account?.profile?.profile_image_url || '',
+    };
+  } else if (provider.toLowerCase() === 'naver') {
+    const naverData = data as NaverUserInfo;
+    return {
+      id: naverData.response?.id || '',
+      email: naverData.response?.email || 'no-email@naver.local',
+      name: naverData.response?.name || naverData.response?.nickname || 'Naver User',
+      picture: naverData.response?.profile_image || '',
+    };
+  } else {
+    // Google (or any other provider using standard format)
+    const googleData = data as GoogleUserInfo;
+    return {
+      id: googleData.id || '',
+      email: googleData.email || 'no-email@google.local',
+      name: googleData.name || 'Google User',
+      picture: googleData.picture || '',
+    };
+  }
+}
