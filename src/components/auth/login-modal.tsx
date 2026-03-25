@@ -4,10 +4,10 @@ import OAuthButton from './oauth-button';
 
 interface LoginModalProps {
   isOpen?: boolean;
-  onClose?: () => void;
+  // onClose reserved for future modal overlay behavior (Phase 2+)
 }
 
-export default function LoginModal({ isOpen = true, onClose }: LoginModalProps) {
+export default function LoginModal({ isOpen = true }: LoginModalProps) {
   if (!isOpen) return null;
 
   return (
