@@ -95,6 +95,8 @@ export interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  activeProvider?: 'google' | 'kakao' | 'naver';    // Currently active provider (from /api/auth/user)
+  linkedProviders?: string[];                         // Connected provider names (keys from User.linkedProviders)
   login: (user: User) => void;
   logout: () => void;
   checkTokenExpiry: () => boolean;   // Returns true if token expired
