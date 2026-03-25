@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import type { User } from '@/types/index';
 import { getOAuthConfig } from '@/lib/oauth-config';
+import {
+  normalizeUserProfile,
+  type KakaoUserInfo,
+  type NaverUserInfo,
+  type GoogleUserInfo,
+} from '@/lib/auth-utils';
 
 interface TokenResponse {
   access_token: string;
@@ -9,14 +15,6 @@ interface TokenResponse {
   id_token?: string;
   scope?: string;
   token_type?: string;
-}
-
-interface GoogleUserInfo {
-  id: string;
-  email: string;
-  name?: string;
-  picture?: string;
-  verified_email?: boolean;
 }
 
 export async function GET(
@@ -72,13 +70,17 @@ export async function GET(
       tokenResponse.access_token
     );
 
+    // Normalize user profile across providers (handles Kakao/Naver/Google differences)
+    const normalizedProfile = normalizeUserProfile(provider, userProfile);
+
     // Create user session object
     const user: User = {
-      id: userProfile.id,
-      email: userProfile.email,
-      name: userProfile.name || null,
-      picture: userProfile.picture || null,
+      id: normalizedProfile.id,
+      email: normalizedProfile.email,
+      name: normalizedProfile.name,
+      picture: normalizedProfile.picture,
       provider: provider as 'google' | 'kakao' | 'naver',
+      activeProvider: provider as 'google' | 'kakao' | 'naver',
       tokenExpiry: tokenResponse.expires_in
         ? Date.now() + tokenResponse.expires_in * 1000
         : undefined,
@@ -116,6 +118,7 @@ export async function GET(
       name: user.name,
       picture: user.picture,
       provider: user.provider,
+      activeProvider: user.activeProvider,
       tokenExpiry: user.tokenExpiry,
     }), {
       httpOnly: false,
@@ -123,6 +126,15 @@ export async function GET(
       sameSite: 'lax',
       path: '/',
       maxAge: 60, // 1 minute for hydration only
+    });
+
+    // Store active provider for client-side tracking (not httpOnly for AuthContext access)
+    response.cookies.set('active_provider', provider, {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 24 * 60 * 60, // 24 hours
     });
 
     // Clear OAuth state cookie
@@ -181,13 +193,14 @@ async function exchangeCodeForToken(
 }
 
 /**
- * Fetch user profile from OAuth provider
+ * Fetch user profile from OAuth provider.
+ * Supports Google, Kakao, and Naver formats.
  */
 async function fetchUserProfile(
   provider: string,
   userinfoEndpoint: string,
   accessToken: string
-): Promise<GoogleUserInfo> {
+): Promise<KakaoUserInfo | NaverUserInfo | GoogleUserInfo> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
@@ -203,12 +216,18 @@ async function fetchUserProfile(
 
     const data = await response.json();
 
-    // Basic validation: ensure we got at least an ID
-    if (!data.id) {
+    // Validate based on provider format
+    if (provider.toLowerCase() === 'naver') {
+      // Naver wraps response in response.* structure
+      if (!data.response?.id) {
+        throw new Error('Provider response missing required user ID');
+      }
+    } else if (!data.id) {
+      // Google and Kakao have id at root level
       throw new Error('Provider response missing required user ID');
     }
 
-    return data as GoogleUserInfo;
+    return data as KakaoUserInfo | NaverUserInfo | GoogleUserInfo;
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       throw new Error(`network timeout fetching user profile from ${provider}`);
