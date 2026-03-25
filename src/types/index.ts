@@ -93,3 +93,19 @@ export interface AuthContextType {
   logout: () => void;
   checkTokenExpiry: () => boolean;   // Returns true if token expired
 }
+
+// Phase 2: 즐겨찾기 및 프로필
+export interface Favorite {
+  id: string;                    // YouTube video ID (e.g., "dQw4w9WgXcQ")
+  title: string;                 // Video title (e.g., "삼성 라이온즈 vs LG 트윈스")
+  channel: string;               // Channel name (e.g., "KBO리그 공식")
+  thumbnail: string;             // Thumbnail URL from YouTube
+  savedAt: number;               // Timestamp (Date.now())
+  gameDate?: string;             // Optional game date (format: "2025-03-25")
+}
+
+export interface UserProfile extends User {
+  nickname?: string;             // User-defined nickname (max 20 chars)
+  bio?: string;                  // User bio (max 100 chars)
+  // Inherits: id, email, name, picture, provider, tokenExpiry from User
+}
