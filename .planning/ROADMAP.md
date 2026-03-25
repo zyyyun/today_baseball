@@ -2,7 +2,7 @@
 
 ## Milestone: v1.0 (2-4주)
 
-목표: 완전히 기능하는 야구 정보 웹앱 + Google OAuth 인증
+목표: 완전히 기능하는 야구 정보 웹앱 + 3개 OAuth 인증 시스템
 
 ### Phase 1: 사용자 인증 시스템 (Google OAuth) - 5-7일
 
@@ -28,11 +28,13 @@
 - ✓ 로그인 상태 관리
 
 **완료 기준:**
-- [ ] Google 로그인 버튼 작동
-- [ ] 토큰 저장 및 로드
-- [ ] 만료된 토큰 자동 제거
-- [ ] 로그인 상태 유지 (새로고침 후)
-- [ ] CSRF 공격 방어
+- [x] Google 로그인 버튼 작동
+- [x] 토큰 저장 및 로드
+- [x] 만료된 토큰 자동 제거
+- [x] 로그인 상태 유지 (새로고침 후)
+- [x] CSRF 공격 방어
+
+**Status:** ✅ 완료 (2026-03-25)
 
 ---
 
@@ -54,43 +56,110 @@
 - ✓ MyPage 페이지
 - ✓ 즐겨찾기 관리 로직
 - ✓ 즐겨찾기 UI
+- ✓ FavoritesContext + localStorage
+- ✓ ProfileContext + localStorage
 
 **완료 기준:**
-- [ ] 마이페이지에 사용자 정보 표시
-- [ ] 로그아웃 기능 작동
-- [ ] 영상 즐겨찾기 추가/제거 가능
-- [ ] 즐겨찾기 목록 조회
-- [ ] 즐겨찾기 localStorage 동기화
+- [x] 마이페이지에 사용자 정보 표시
+- [x] 로그아웃 기능 작동
+- [x] 영상 즐겨찾기 추가/제거 가능
+- [x] 즐겨찾기 목록 조회 (MyPage)
+- [x] 즐겨찾기 localStorage 동기화
+
+**Status:** ✅ 완료 (2026-03-25) — 2개 Plans 실행 완료
+- Plan 01: FavoritesContext, ProfileContext, react-hot-toast, FavoriteButton
+- Plan 02: MyPage 즐겨찾기 그리드 (Gap Closure)
 
 ---
 
 ### Phase 3: 추가 소셜 로그인 및 마무리 - 3-4일
 
-**목표:** Kakao, Naver 로그인 추가 + 전체 완성
+**목표:** Kakao, Naver 로그인 추가 + 전체 완성 (v1.0 출시)
 
-**주요 작업:**
-1. Kakao OAuth 설정 및 구현
-2. Naver OAuth 설정 및 구현
-3. 다중 OAuth 제공자 관리
-4. 계정 연동 (동일 이메일)
-5. 로그인 버튼 UI 통합
-6. 전체 테스트 및 버그 수정
-7. 성능 최적화
-8. 배포 준비
+**계획된 작업:**
 
-**산출물:**
+**Plan 1 (Wave 1):** OAuth 설정 및 타입 확장
+- [ ] Kakao, Naver OAuth 설정 (oauth-config.ts)
+- [ ] User 타입 확장 (activeProvider, linkedProviders)
+
+**Plan 2 (Wave 1):** 다중 OAuth 제공자 로그인 모달
+- [ ] OAuthProviderSelector 컴포넌트 (3개 버튼: Google, Kakao, Naver)
+- [ ] LoginModal 리팩토링 (OAuthProviderSelector 통합)
+
+**Plan 3 (Wave 1):** 다중 OAuth 콜백 라우트 및 프로필 정규화
+- [ ] 제공자별 프로필 정규화 함수 (auth-utils.ts)
+- [ ] 콜백 라우트 확장 (Kakao, Naver 토큰 교환)
+- [ ] activeProvider 쿠키 설정
+
+**Plan 4 (Wave 2):** 계정 연동 및 오류 처리
+- [ ] AccountMergeDialog 컴포넌트 (계정 연동 확인)
+- [ ] OAuthErrorModal 컴포넌트 (오류 처리 + 재시도)
+- [ ] /api/auth/merge 엔드포인트
+
+**Plan 5 (Wave 2):** AuthContext 확장 (다중 제공자 추적)
+- [ ] /api/auth/user 엔드포인트 확장 (activeProvider 반환)
+- [ ] AuthContext 다중 제공자 지원 (linkedProviders 추적)
+
+**Plan 6 (Wave 3):** UI 통합
+- [ ] Navbar 로그인/프로필 UI 통합
+- [ ] MyPage 프로필 + 로그아웃 완성
+- [ ] /auth/confirm-merge 페이지 (계정 연동 모달)
+
+**Plan 7 (Wave 4):** QA 테스트 및 검증 (Checkpoint)
+- [ ] 3개 OAuth 제공자 전체 테스트
+- [ ] 계정 연동 기능 테스트
+- [ ] 성능 검증 (Lighthouse)
+- [ ] 반응형 & 브라우저 호환성
+- [ ] 배포 준비 확인
+
+**Plans:**
+- [x] 03-01: OAuth 설정 및 타입 확장
+- [x] 03-02: 다중 OAuth 제공자 로그인 모달
+- [x] 03-03: 다중 OAuth 콜백 라우트 및 프로필 정규화
+- [x] 03-04: 계정 연동 및 오류 처리
+- [x] 03-05: AuthContext 확장 (다중 제공자 추적)
+- [x] 03-06: UI 통합 (로그인 모달 + MyPage)
+- [x] 03-07: QA 테스트 및 검증 (Checkpoint)
+
+**Wave Structure:**
+```
+Wave 1 (Parallel):
+  - Plan 01: OAuth 설정 + 타입 (기반)
+  - Plan 02: 다중 버튼 모달 UI
+  - Plan 03: 콜백 라우트 + 프로필 정규화
+
+Wave 2 (Parallel, depends on Wave 1):
+  - Plan 04: 계정 연동 + 에러 처리
+  - Plan 05: AuthContext 확장
+
+Wave 3 (depends on Wave 2):
+  - Plan 06: UI 통합 (Navbar, MyPage, 모달 라우팅)
+
+Wave 4 (depends on Wave 3):
+  - Plan 07: QA 테스트 (Checkpoint)
+```
+
+**주요 산출물:**
 - ✓ Kakao OAuth 설정
 - ✓ Naver OAuth 설정
-- ✓ 다중 OAuth 라우트
-- ✓ 로그인 선택 화면
-- ✓ 전체 통합 테스트 결과
+- ✓ 다중 제공자 콜백 라우트 (/api/auth/[provider]/callback)
+- ✓ 프로필 정규화 함수 (Google/Kakao/Naver)
+- ✓ 계정 연동 모달 + 백엔드 처리
+- ✓ 오류 처리 모달 (재시도 옵션)
+- ✓ 확장된 AuthContext (activeProvider, linkedProviders)
+- ✓ 통합 로그인 / 프로필 UI
 
 **완료 기준:**
 - [ ] Kakao 로그인 작동
 - [ ] Naver 로그인 작동
-- [ ] 다중 계정 안전하게 관리
-- [ ] 전체 기능 테스트 완료
+- [ ] 계정 연동 (동일 이메일 감지 + 확인 모달)
+- [ ] 전체 기능 QA 테스트 완료
+- [ ] Lighthouse 성능 점수 80+
+- [ ] 반응형 (모바일, 태블릿, 데스크톱) 정상
+- [ ] 콘솔 에러 0개
 - [ ] 배포 준비 완료
+
+**Status:** 🔄 계획 수립 완료 (2026-03-25) → 실행 대기 (`/gsd:execute-phase 3`)
 
 ---
 
@@ -101,6 +170,10 @@
 - 푸시 알림
 - 실시간 경기 알림
 - Next.js 15 stable 마이그레이션
+- 계정 분리 UI (마이페이지 "연동된 계정" 섹션)
+- 제공자별 로그아웃
+- 2FA (Two-Factor Authentication)
+- 계정 삭제 기능
 
 ---
 
@@ -111,8 +184,10 @@ Week 1    Week 2    Week 3    Week 4
 |---------|---------|---------|
   Phase 1   Phase 2   Phase 3
   (5-7d)    (4-5d)    (3-4d)
+  ✅ Done   ✅ Done   🔄 Planning
 
 Total: 12-16 days (Target: 2-4 weeks)
+Current: 2 weeks (Phase 1-2 complete, Phase 3 ready)
 ```
 
 ---
@@ -122,16 +197,21 @@ Total: 12-16 days (Target: 2-4 weeks)
 | Risk | Impact | Mitigation |
 |------|--------|-----------|
 | Google API 할당량 초과 | High | Early testing, 할당량 증설 신청 |
-| CORS 이슈 (KBO API) | Medium | API 프록시 서버 구축 (Phase 2) |
+| CORS 이슈 (KBO API) | Medium | API 프록시 서버 구축 (Phase 2 완료) |
+| Kakao/Naver API 변경 | Medium | 문서 최신화, 테스트 자주 실행 |
 | Next.js 15 canary 불안정 | Medium | Stable 버전 업그레이드 계획 (v1.1) |
-| YouTube API 비용 | Low | v1.0에서 제한적 사용 |
+| OAuth 토큰 관리 복잡도 | Medium | httpOnly 쿠키 + localStorage 조합 검증 |
+| 모바일 반응형 이슈 | Low | DevTools 반응형 모드 테스트 |
 
 ---
 
 ## Success Criteria (v1.0 Shipping)
 
-- [ ] 모든 Phase 완료
-- [ ] 3가지 OAuth 제공자 작동
+- [x] Phase 1: Google OAuth 완성
+- [x] Phase 2: 프로필 + 즐겨찾기 완성
+- [ ] Phase 3: Kakao/Naver OAuth + 계정 연동 + QA 완성
+- [ ] 모든 기능 테스트 통과
+- [ ] 3가지 OAuth 제공자 모두 작동
 - [ ] 사용자가 로그인하여 설정 저장 가능
 - [ ] 보안 취약점 없음
 - [ ] 모바일에서 원활하게 작동
@@ -140,4 +220,40 @@ Total: 12-16 days (Target: 2-4 weeks)
 
 ---
 
-*Last updated: 2025-03-25*
+## Key Dependencies
+
+### Phase 1 → Phase 2
+- `AuthContext` 기반 로그인 상태 관리
+- 사용자 정보 (User 타입) 구조
+
+### Phase 2 → Phase 3
+- `AuthContext` 확장 (activeProvider, linkedProviders)
+- User 타입 다중 제공자 지원
+
+### External Dependencies
+- **Google OAuth API** — Phase 1-3 (설정 완료)
+- **Kakao Developers** — Phase 3 (설정 필요: `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`)
+- **Naver Developers** — Phase 3 (설정 필요: `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`)
+
+---
+
+## Configuration Checklist
+
+### Phase 1-2 (완료)
+- [x] Google OAuth 설정 완료
+- [x] Next.js 환경 변수 (.env.local)
+- [x] httpOnly 쿠키 정책
+- [x] Axios 토큰 갱신 인터셉터
+
+### Phase 3 (예정)
+- [ ] Kakao Developers 계정 및 앱 등록
+  - OAuth Redirect URI: `http://localhost:3000/api/auth/kakao/callback` (로컬)
+  - 환경 변수: `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`
+- [ ] Naver Developers 계정 및 애플리케이션 등록
+  - OAuth Redirect URI: `http://localhost:3000/api/auth/naver/callback` (로컬)
+  - 환경 변수: `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`
+- [ ] .env.local 업데이트
+
+---
+
+*Last updated: 2026-03-25*
