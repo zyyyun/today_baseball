@@ -74,9 +74,9 @@ export default function MyPage() {
       >
         <div className="flex items-center gap-6">
           <div className="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center overflow-hidden">
-            {isAuthenticated && user?.image ? (
+            {isAuthenticated && user?.picture ? (
               <Image
-                src={user.image}
+                src={user.picture}
                 alt={user.name || 'Profile'}
                 width={80}
                 height={80}

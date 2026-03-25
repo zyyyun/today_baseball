@@ -9,16 +9,17 @@ const apiClient: AxiosInstance = axios.create({
 
 let isRefreshing = false;
 let failedQueue: Array<{
-  resolve: (token?: string) => void;
+  resolve: () => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   reject: (error?: any) => void;
 }> = [];
 
-const processQueue = (error: any, token?: string) => {
+const processQueue = (error: unknown) => {
   failedQueue.forEach(prom => {
     if (error) {
       prom.reject(error);
     } else {
-      prom.resolve(token);
+      prom.resolve();
     }
   });
   failedQueue = [];
@@ -37,7 +38,7 @@ apiClient.interceptors.response.use(
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({
-            resolve: (token?: string) => resolve(apiClient(originalRequest)),
+            resolve: () => resolve(apiClient(originalRequest)),
             reject: (err) => reject(err),
           });
         });

@@ -49,12 +49,16 @@ export async function initializeDatabase() {
 
     for (const statement of statements) {
       if (statement.trim()) {
-        const { error } = await supabaseAdmin.rpc('exec_sql', {
-          sql: statement.trim()
-        }).catch(() => {
+        let error = null;
+        try {
+          const result = await supabaseAdmin.rpc('exec_sql', {
+            sql: statement.trim()
+          });
+          error = result.error;
+        } catch {
           // RPC가 없으면 다른 방법 사용
-          return { error: null };
-        });
+          error = null;
+        }
 
         if (error) {
           console.warn('⚠️ SQL 실행 중 경고:', error.message);
