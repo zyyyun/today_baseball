@@ -10,11 +10,13 @@ import { useTeam } from "@/contexts/team-context"
 import { useAuth } from "@/hooks/useAuth"
 import LoginModal from "./auth/login-modal"
 import ProfileCard from "./auth/profile-card"
+import { useRouter } from "next/navigation"
 
 export default function Navbar() {
   const pathname = usePathname()
+  const router = useRouter()
   const { selectedTeam } = useTeam()
-  const { user, isLoading, isAuthenticated } = useAuth()
+  const { user, isLoading, isAuthenticated, logout } = useAuth()
   const [loginModalOpen, setLoginModalOpen] = useState(false)
   const [profileCardOpen, setProfileCardOpen] = useState(false)
 
@@ -76,21 +78,44 @@ export default function Navbar() {
               </button>
             )}
             {!isLoading && isAuthenticated && user && (
-              <button
-                onClick={() => setProfileCardOpen(!profileCardOpen)}
-                className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-              >
-                {user.picture && (
-                  <Image
-                    src={user.picture}
-                    alt={user.name || 'Profile'}
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full object-cover"
-                  />
-                )}
-                <span className="text-gray-900 font-medium hidden sm:inline">{user.name}</span>
-              </button>
+              <div className="flex items-center gap-3">
+                {/* Profile Picture Button */}
+                <button
+                  onClick={() => setProfileCardOpen(!profileCardOpen)}
+                  className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+                >
+                  {user.picture && (
+                    <Image
+                      src={user.picture}
+                      alt={user.name || 'Profile'}
+                      width={40}
+                      height={40}
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                  )}
+                  <span className="text-gray-900 font-medium hidden sm:inline">{user.name}</span>
+                </button>
+
+                {/* MyPage Button */}
+                <Link
+                  href="/mypage"
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors hidden sm:inline-block"
+                >
+                  마이페이지
+                </Link>
+
+                {/* Logout Button */}
+                <button
+                  onClick={async () => {
+                    await logout();
+                    setProfileCardOpen(false);
+                    router.push('/');
+                  }}
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors hidden sm:inline-block"
+                >
+                  로그아웃
+                </button>
+              </div>
             )}
 
             {/* Team Selector */}
