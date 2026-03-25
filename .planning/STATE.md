@@ -13,8 +13,8 @@ progress:
 
 # 프로젝트 상태
 
-**업데이트:** 2026-03-25 (Phase 3 Plan 05 실행 완료)
-**상태:** Phase 3 Plan 05 (AuthContext 확장 및 다중 제공자 추적) 완료 → Phase 3 Plan 04/06 준비
+**업데이트:** 2026-03-25 (Phase 3 Plan 04 실행 완료)
+**상태:** Phase 3 Plan 04 (계정 연동 모달 및 에러 처리) 완료 → Phase 3 최종 통합 및 v1.0 완성
 
 ---
 
@@ -73,7 +73,10 @@ progress:
 - [x] **Phase 3 Plan 05 실행 완료** (2026-03-25, AuthContext 확장 및 다중 제공자 추적)
   - [x] Task 1: /api/auth/user 엔드포인트 확장 (activeProvider 반환)
   - [x] Task 2: AuthContext 확장 (activeProvider, linkedProviders 추적)
-- [ ] Phase 3 Plan 04 실행 또는 Phase 3 Plan 06 실행
+- [x] **Phase 3 Plan 04 실행 완료** (2026-03-25, 계정 연동 모달 및 에러 처리 구현)
+  - [x] Task 1: AccountMergeDialog 컴포넌트 (계정 연동 확인)
+  - [x] Task 2: OAuthErrorModal 컴포넌트 (OAuth 오류 처리)
+  - [x] Task 3: /api/auth/merge 엔드포인트 (계정 연동 처리)
 
 ### 핵심 산출물
 
