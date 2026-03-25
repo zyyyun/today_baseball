@@ -5,12 +5,16 @@ import { generateState } from '@/lib/auth-utils';
 
 interface OAuthButtonProps {
   provider: 'google' | 'kakao' | 'naver';
+  disabled?: boolean;
+  onClick?: () => void;
+  className?: string;
 }
 
-export default function OAuthButton({ provider }: OAuthButtonProps) {
+export default function OAuthButton({ provider, disabled = false, onClick, className = '' }: OAuthButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async () => {
+    onClick?.();
     try {
       setIsLoading(true);
 
@@ -66,7 +70,7 @@ export default function OAuthButton({ provider }: OAuthButtonProps) {
   return (
     <button
       onClick={handleLogin}
-      disabled={isLoading}
+      disabled={isLoading || disabled}
       className={`
         w-full px-6 py-3 rounded-lg font-semibold text-lg
         transition-colors duration-200
@@ -74,6 +78,7 @@ export default function OAuthButton({ provider }: OAuthButtonProps) {
         disabled:opacity-50 disabled:cursor-not-allowed
         border border-gray-300
         sm:py-2 sm:text-base
+        ${className}
       `}
     >
       {isLoading ? '로그인 중...' : labels[provider]}
