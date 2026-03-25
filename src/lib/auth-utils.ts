@@ -15,6 +15,8 @@ export function generateState(): string {
 /**
  * Decode a base64-encoded user object from a URL parameter.
  * Returns null if the string is invalid or missing required fields.
+ * Note: No longer used since tokens are stored in httpOnly cookies.
+ * Kept for backward compatibility.
  */
 export function parseUserFromUrl(encodedUser: string): User | null {
   try {
@@ -27,7 +29,7 @@ export function parseUserFromUrl(encodedUser: string): User | null {
     }
     const user = JSON.parse(json);
     // Basic validation: ensure required fields exist
-    if (!user.id || !user.provider || !user.accessToken) {
+    if (!user.id || !user.provider) {
       return null;
     }
     return user as User;
