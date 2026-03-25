@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import './globals.css'
+import { AuthProvider } from "@/contexts/auth-context"
 import { TeamProvider } from "@/contexts/team-context"
 import Navbar from "@/components/navbar"
 
@@ -20,12 +21,14 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={inter.className}>
-        <TeamProvider>
-          <div className="min-h-screen bg-gray-50">
-            <Navbar />
-            <main>{children}</main>
-          </div>
-        </TeamProvider>
+        <AuthProvider>
+          <TeamProvider>
+            <div className="min-h-screen bg-gray-50">
+              <Navbar />
+              <main>{children}</main>
+            </div>
+          </TeamProvider>
+        </AuthProvider>
       </body>
     </html>
   )
