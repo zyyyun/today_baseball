@@ -163,6 +163,33 @@ Wave 4 (depends on Wave 3):
 
 ---
 
+### Phase 3-fix: 세션 검증 아키텍처 수정 (Bug Fix) - 20-30분
+
+**목표:** Google OAuth 로그아웃 후 재로그인 시 401 에러 해결
+
+**근본 원인:** `/api/auth/user` 엔드포인트가 60초 TTL의 `user_data` 쿠키에만 의존하여, 쿠키 만료 후 401 에러 발생
+
+**해결 방식:** `access_token` (24시간 TTL) 기반 세션 검증으로 변경
+
+**Plans:**
+- [ ] 03-fix-session-01: 세션 검증 로직을 access_token 기반으로 재구성
+- [ ] 03-fix-session-02: OAuth 콜백의 user_data 쿠키 TTL 최적화
+- [ ] 03-fix-session-03: 통합 테스트 및 검증 (Checkpoint)
+
+**Wave Structure:**
+```
+Wave 1 (Parallel):
+  - Plan 01: /api/auth/user 엔드포인트 수정
+  - Plan 02: OAuth 콜백 쿠키 TTL 조정
+
+Wave 2 (depends on Wave 1):
+  - Plan 03: 통합 테스트 (Checkpoint)
+```
+
+**Status:** 📋 계획 수립 완료 (2026-03-25) → 즉시 실행 (`/gsd:execute-phase 03-fix-session-validation`)
+
+---
+
 ## Milestone v1.1 (향후)
 
 - 클라우드 데이터베이스 연동 (Firebase, Supabase 등)
@@ -184,10 +211,10 @@ Week 1    Week 2    Week 3    Week 4
 |---------|---------|---------|
   Phase 1   Phase 2   Phase 3
   (5-7d)    (4-5d)    (3-4d)
-  ✅ Done   ✅ Done   🔄 Planning
+  ✅ Done   ✅ Done   🔄 Planning → 🔴 Bug Fix (20min)
 
 Total: 12-16 days (Target: 2-4 weeks)
-Current: 2 weeks (Phase 1-2 complete, Phase 3 ready)
+Current: 2 weeks (Phase 1-2 complete, Phase 3 planning done, Bug fix added)
 ```
 
 ---
@@ -200,7 +227,7 @@ Current: 2 weeks (Phase 1-2 complete, Phase 3 ready)
 | CORS 이슈 (KBO API) | Medium | API 프록시 서버 구축 (Phase 2 완료) |
 | Kakao/Naver API 변경 | Medium | 문서 최신화, 테스트 자주 실행 |
 | Next.js 15 canary 불안정 | Medium | Stable 버전 업그레이드 계획 (v1.1) |
-| OAuth 토큰 관리 복잡도 | Medium | httpOnly 쿠키 + localStorage 조합 검증 |
+| OAuth 토큰 관리 복잡도 | Medium | httpOnly 쿠키 + access_token 기반 검증 |
 | 모바일 반응형 이슈 | Low | DevTools 반응형 모드 테스트 |
 
 ---
@@ -210,6 +237,7 @@ Current: 2 weeks (Phase 1-2 complete, Phase 3 ready)
 - [x] Phase 1: Google OAuth 완성
 - [x] Phase 2: 프로필 + 즐겨찾기 완성
 - [ ] Phase 3: Kakao/Naver OAuth + 계정 연동 + QA 완성
+- [ ] Phase 3-fix: 세션 검증 버그 해결
 - [ ] 모든 기능 테스트 통과
 - [ ] 3가지 OAuth 제공자 모두 작동
 - [ ] 사용자가 로그인하여 설정 저장 가능
@@ -229,6 +257,10 @@ Current: 2 weeks (Phase 1-2 complete, Phase 3 ready)
 ### Phase 2 → Phase 3
 - `AuthContext` 확장 (activeProvider, linkedProviders)
 - User 타입 다중 제공자 지원
+
+### Phase 3 → Phase 3-fix
+- OAuth 구현 완료
+- 세션 검증 로직 (문제 발견)
 
 ### External Dependencies
 - **Google OAuth API** — Phase 1-3 (설정 완료)
