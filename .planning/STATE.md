@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — Authentication & Personalization
 status: executing
-last_updated: "2026-03-25T01:19:25.477Z"
+last_updated: "2026-03-25T01:33:11.553Z"
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -74,6 +74,8 @@ See: `.planning/PROJECT.md` (updated 2025-03-25)
 - [Phase 01-authentication-foundation-google-auth]: State validated against httpOnly cookie - server-side CSRF protection before token exchange
 - [Phase 01-authentication-foundation-google-auth]: User data base64-encoded in redirect URL - frontend decodes with parseUserFromUrl()
 - [Phase 01-authentication-foundation-google-auth]: .gitignore negation !.env.local.example allows example file committed while .env.local stays protected
+- [Phase 01-authentication-foundation-google-auth]: Client-side authorization URL built using NEXT_PUBLIC env vars — server-side oauth-config.ts inaccessible from browser
+- [Phase 01-authentication-foundation-google-auth]: Google profile image domain lh3.googleusercontent.com added to Next.js image allowlist
 
 ## Known Issues / Technical Debt
 
