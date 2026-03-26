@@ -17,13 +17,11 @@
 - ✓ 팀 선택 및 맞춤 UI (Team Selector)
 - ✓ 반응형 디자인 (Tailwind CSS)
 
-### Completed (Phase 1-2)
+### Completed (Phase 1-3)
 - ✓ 사용자 인증 시스템 (Google OAuth, httpOnly 쿠키, 토큰 자동 갱신) — Phase 1 완료
 - ✓ 사용자 프로필 관리 및 마이페이지 (프로필 표시, 로그아웃) — Phase 2 완료
 - ✓ 즐겨찾기 기능 (추가/제거, 토스트 알림, localStorage 동기화) — Phase 2 완료
-
-### In Progress / Todo
-- [ ] 추가 소셜 로그인 (Kakao, Naver) — Phase 3
+- ✓ 다중 소셜 로그인 (Google, Kakao, Naver OAuth, 계정 연동, 세션 검증 수정) — Phase 3 완료
 
 ## Context
 
@@ -54,9 +52,8 @@
 
 - **Phase 1:** ✓ 사용자 인증 시스템 (Google OAuth, httpOnly 쿠키, 토큰 자동 갱신) - 완료
 - **Phase 2:** ✓ 사용자 프로필 및 즐겨찾기 (FavoritesContext, ProfileContext, MyPage 통합) - 완료
-- **Phase 3:** 추가 소셜 로그인 및 마무리 (Kakao, Naver OAuth) - 예정
-- **Completed:** Phase 1-2 (약 12-14일 소요, 목표 내)
-- **Remaining:** Phase 3 및 v1.0 출시
+- **Phase 3:** ✓ 다중 소셜 로그인 및 마무리 (Google/Kakao/Naver OAuth, 계정 연동, 세션 수정) - 완료
+- **v1.0 shipped:** 2026-03-26 (총 약 2주 소요, 목표 초과달성)
 
 ## Decisions
 
@@ -77,4 +74,4 @@
 
 ---
 
-*Last updated: 2026-03-25 (Phase 2 Completion: FavoritesContext, ProfileContext, MyPage Integration)*
+*Last updated: 2026-03-26 (v1.0 shipped: Multi-provider OAuth, Account Linking, Session Validation Fix)*

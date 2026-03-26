@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Shipping)
-status: partial-complete
-last_updated: "2026-03-26T10:05:00Z"
+status: unknown
+last_updated: "2026-03-26T12:34:10.012Z"
 progress:
   total_phases: 4
-  completed_phases: 2
-  total_plans: 15
-  completed_plans: 12
+  completed_phases: 3
+  total_plans: 13
+  completed_plans: 14
 ---
 
 # 프로젝트 상태
