@@ -1,12 +1,14 @@
 import type { Game } from "@/types"
 import Image from "next/image"
+import type { Team } from "@/constants/teams"
 
 interface GameCardProps {
   game: Game
   showDate?: boolean
+  selectedTeam?: Team
 }
 
-export default function GameCard({ game, showDate = false }: GameCardProps) {
+export default function GameCard({ game, showDate = false, selectedTeam }: GameCardProps) {
   const getStatusText = (status: string) => {
     switch (status) {
       case "scheduled":
@@ -33,10 +35,15 @@ export default function GameCard({ game, showDate = false }: GameCardProps) {
     }
   }
 
+  const isMyTeamGame = selectedTeam && (game.home.code === selectedTeam.code || game.away.code === selectedTeam.code)
+
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow">
+    <div
+      className="card-surface card-surface-elevated p-4"
+      style={isMyTeamGame && selectedTeam ? { backgroundColor: `${selectedTeam.color}15` } : {}}
+    >
       {showDate && (
-        <div className="text-sm text-gray-500 mb-2">
+        <div className="text-sm text-slate-500 mb-2">
           {new Date(game.date).toLocaleDateString("ko-KR", {
             month: "long",
             day: "numeric",
@@ -54,7 +61,7 @@ export default function GameCard({ game, showDate = false }: GameCardProps) {
             height={32}
           />
           <div>
-            <div className="font-semibold text-gray-900">{game.away.name}</div>
+            <div className="font-semibold text-slate-900">{game.away.name}</div>
             {game.awayScore !== undefined && (
               <div className="text-lg font-bold" style={{ color: game.away.color }}>
                 {game.awayScore}
@@ -64,7 +71,7 @@ export default function GameCard({ game, showDate = false }: GameCardProps) {
         </div>
 
         <div className="text-center">
-          <div className="text-sm font-medium text-gray-500">VS</div>
+          <div className="text-sm font-medium text-slate-500">VS</div>
           <div className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(game.status)}`}>
             {getStatusText(game.status)}
           </div>
@@ -72,7 +79,7 @@ export default function GameCard({ game, showDate = false }: GameCardProps) {
 
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <div className="font-semibold text-gray-900">{game.home.name}</div>
+            <div className="font-semibold text-slate-900">{game.home.name}</div>
             {game.homeScore !== undefined && (
               <div className="text-lg font-bold" style={{ color: game.home.color }}>
                 {game.homeScore}
@@ -88,7 +95,7 @@ export default function GameCard({ game, showDate = false }: GameCardProps) {
         </div>
       </div>
 
-      <div className="text-sm text-gray-600 text-center">
+      <div className="text-sm text-slate-600 text-center">
         <div>
           {game.time} • {game.stadium}
         </div>
