@@ -1,6 +1,5 @@
-import type { Game } from "@/types"
+import type { Game, Team } from "@/types"
 import Image from "next/image"
-import type { Team } from "@/constants/teams"
 
 interface GameCardProps {
   game: Game

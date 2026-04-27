@@ -4,8 +4,7 @@ import { useState, useEffect } from "react"
 import { useTeam } from "@/contexts/team-context"
 import GameCard from "@/components/game-card"
 import UpcomingSeriesList from "@/components/upcoming-series-list"
-import type { Game } from "@/types"
-import type { Team } from "@/constants/teams"
+import type { Game, Team } from "@/types"
 import { TEAMS, getTeamByCode } from "@/constants/teams"
 import { MdChevronLeft, MdChevronRight, MdFilterList, MdCompareArrows, MdDateRange } from "react-icons/md"
 
@@ -447,14 +446,14 @@ export default function SchedulePage() {
                                       </span>
                                       <span
                                         className={`text-xs font-semibold px-2 py-1 rounded ${
-                                          (isHome ? game.homeScore : game.awayScore) >
-                                          (isHome ? game.awayScore : game.homeScore)
+                                          ((isHome ? game.homeScore : game.awayScore) ?? 0) >
+                                          ((isHome ? game.awayScore : game.homeScore) ?? 0)
                                             ? "bg-blue-100 text-blue-700"
                                             : "bg-red-100 text-red-700"
                                         }`}
                                       >
-                                        {(isHome ? game.homeScore : game.awayScore) >
-                                        (isHome ? game.awayScore : game.homeScore)
+                                        {((isHome ? game.homeScore : game.awayScore) ?? 0) >
+                                        ((isHome ? game.awayScore : game.homeScore) ?? 0)
                                           ? "승"
                                           : "패"}
                                       </span>

@@ -9,12 +9,12 @@ const SEASON_START_DATE = new Date("2026-03-28")
 // kbo-game 응답 타입
 interface KboGame {
   id: string
-  date: string
+  date: string | Date
   startTime: string
   stadium: string
   homeTeam: string
   awayTeam: string
-  status: "SCHEDULED" | "LIVE" | "FINISHED" | "CANCELLED"
+  status: "SCHEDULED" | "LIVE" | "FINISHED" | "CANCELLED" | string
   score: { home: number; away: number }
   broadcastServices: string[]
   season: number
@@ -73,7 +73,7 @@ function convertKboGameToGame(kboGame: KboGame): Game {
 // 특정 날짜의 경기 조회
 async function fetchGamesByDate(date: string): Promise<Game[]> {
   try {
-    const kboGames = await getGame(new Date(`${date}T00:00:00+09:00`))
+    const kboGames = (await getGame(new Date(`${date}T00:00:00+09:00`))) as unknown as KboGame[] | null
 
     if (!kboGames || kboGames.length === 0) {
       return []

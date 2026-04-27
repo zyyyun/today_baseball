@@ -1,7 +1,6 @@
 "use client"
 
-import type { Game } from "@/types"
-import type { Team } from "@/constants/teams"
+import type { Game, Team } from "@/types"
 import { MdChevronRight } from "react-icons/md"
 import Image from "next/image"
 
